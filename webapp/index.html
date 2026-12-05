@@ -1,105 +1,843 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Intizom</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ilmoq</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A2219;--bg2:#071711;--card:rgba(255,255,255,.045);--cardb:rgba(232,200,130,.13);--tile:rgba(255,255,255,.06);
+--ink:#F3EBDD;--mut:#A8B8AD;--mut2:#7C8F84;--line:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);
+--gold:#E3C17A;--gold2:#C99A4B;--ac:#4FCB8F;--acd:#6FDCA6;--acl:rgba(79,203,143,.14);--neon:#E3C17A;
+--warn:#F2B95C;--warnl:rgba(242,185,92,.14);--bad:#FF8577;--badl:rgba(255,133,119,.13);--info:#86B6FF;--infol:rgba(134,182,255,.13)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,sans-serif;background:var(--bg2)}
+body{background:radial-gradient(120% 60% at 50% -10%,#16402F 0%,#0B261C 45%,#071711 100%) fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#E3C17A 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 9%,#E3C17A 50%,transparent 51%),radial-gradient(1.4px 1.4px at 88% 42%,#E3C17A 50%,transparent 51%),radial-gradient(1.1px 1.1px at 22% 63%,#E3C17A 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 78%,#E3C17A 50%,transparent 51%),radial-gradient(1.2px 1.2px at 40% 32%,#E3C17A 50%,transparent 51%),radial-gradient(1px 1px at 92% 88%,#E3C17A 50%,transparent 51%);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.7}}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:100px}
+.hd,.h1,.stat b,.ring b,.btn.xl{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.hd{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.1px;color:var(--gold)}
+.h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:700;margin:0;color:var(--gold);line-height:1.1}
+.sub{font-size:13px;color:var(--mut);margin-top:4px}
+.pg{padding:20px 16px 0}
+.top{display:flex;align-items:center;gap:10px;padding:16px 16px 0}
+.logo{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2C5A45,#0F2D22);border:1px solid rgba(227,193,122,.45);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 18px rgba(227,193,122,.15)}
+.sp{flex:1}.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:16px;margin-top:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dark{background:linear-gradient(155deg,rgba(227,193,122,.17),rgba(255,255,255,.03) 60%);border:1px solid rgba(227,193,122,.28);color:var(--ink)}.dark .mut{color:var(--mut)}
+.list{background:var(--card);border:1px solid var(--cardb);border-radius:20px;padding:2px 14px;margin-top:12px}
+.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}.li.tap{cursor:pointer}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.ok{background:var(--acl);color:var(--acd)}.wr{background:var(--warnl);color:var(--warn)}.bd{background:var(--badl);color:var(--bad)}.in{background:var(--infol);color:var(--info)}.dk{background:rgba(227,193,122,.16);color:var(--gold);border:1px solid rgba(227,193,122,.35)}.mu{background:var(--tile);color:var(--mut)}
+.btn{border:0;border-radius:16px;height:52px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#F2D592,#C99A4B);color:#1C1608;box-shadow:0 6px 20px rgba(201,154,75,.25)}
+.btn.acc{background:linear-gradient(135deg,#5BD69A,#21865C);color:#06170F;box-shadow:0 6px 20px rgba(47,174,122,.25)}
+.btn.gh{background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--ink);box-shadow:none}.btn.dg{background:rgba(255,133,119,.07);border:1px solid rgba(255,133,119,.3);color:var(--bad);box-shadow:none}
+.btn.full{width:100%}.btn.s{height:40px;border-radius:12px;font-size:14px;padding:0 12px}.btn.xl{height:66px;border-radius:22px;font-size:20px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.3px}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--tile);border-radius:14px;padding:10px 12px}.tile b{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:18px;color:var(--ink)}
+.stat{background:var(--card);border:1px solid var(--cardb);border-radius:16px;padding:10px;text-align:center}.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:28px;line-height:1.1}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(7,23,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(227,193,122,.14);display:flex;justify-content:center;z-index:10;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.nav>div{display:grid;width:100%;max-width:520px}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut2);padding:9px 0 2px;cursor:pointer;position:relative}
+.nav a.on{color:var(--gold);font-weight:700}.nav a.on:before{content:"";position:absolute;top:-1px;left:25%;right:25%;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.nav .dot{position:absolute;top:4px;left:calc(50% + 8px);min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.sec{padding:20px 4px 6px;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.fld{display:block;margin-top:10px}.fld span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px;font-weight:600}
+.inp{width:100%;height:48px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05);padding:0 14px;outline:none;color-scheme:dark}
+textarea.inp{height:auto;padding:12px 14px;resize:none}.inp:focus{border-color:var(--gold)}.inp::placeholder{color:var(--mut2)}
+select.inp option{background:#0F2A20}
+.seg{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:transparent;height:36px;border-radius:11px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--mut)}.seg button.on{background:rgba(227,193,122,.16);color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--bd);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;cursor:pointer}.chip.on{background:linear-gradient(135deg,#F2D592,#C99A4B);color:#1C1608;border-color:transparent}
+.bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#C99A4B,#F2D592)}
+.shade{position:fixed;inset:0;background:rgba(2,10,7,.65);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.sheet{background:linear-gradient(180deg,#123527,#0B241B);border-top:1px solid rgba(227,193,122,.3);width:100%;max-width:520px;border-radius:28px 28px 0 0;padding:12px 18px max(22px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes fd{from{opacity:0}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#123527;border:1px solid rgba(227,193,122,.35);color:var(--ink);padding:12px 18px;border-radius:14px;z-index:60;max-width:90%;text-align:center;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.center{text-align:center}.empty{text-align:center;color:var(--mut);padding:28px 10px;font-size:14px}
+.note{display:flex;gap:8px;align-items:flex-start;background:rgba(227,193,122,.08);border:1px solid rgba(227,193,122,.18);border-radius:14px;padding:10px 12px;font-size:12.5px;color:#E9D3A1;line-height:1.45;margin-top:10px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.pin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pin button{height:58px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);font-family:Inter,sans-serif;font-size:22px;font-weight:600;cursor:pointer}.pin button.t{background:transparent;border-color:transparent;font-size:14px;color:var(--mut)}
+.dots{display:flex;justify-content:center;gap:16px;margin:18px 0}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}.dots i.f{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.etile{border:1px solid var(--cardb);background:var(--card);border-radius:18px;padding:14px 4px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;color:var(--ink)}
+.etile:active{border-color:var(--gold)}
+.track{position:relative;height:74px;margin-top:14px}
+.walker{position:absolute;top:4px;margin-left:-12px;width:24px;height:40px;transition:left 1s;filter:drop-shadow(0 0 6px rgba(227,193,122,.6))}
+.walker svg{animation:bob .6s ease-in-out infinite}.la{transform-origin:12px 22px;animation:lgA .6s ease-in-out infinite}.lb{transform-origin:12px 22px;animation:lgB .6s ease-in-out infinite}
+.walker.idle svg,.walker.idle .la,.walker.idle .lb{animation:none}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes lgA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}@keyframes lgB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+.live{width:9px;height:9px;border-radius:50%;background:var(--ac);animation:pl 1.6s ease-out infinite}@keyframes pl{0%{box-shadow:0 0 0 0 rgba(79,203,143,.5)}100%{box-shadow:0 0 0 14px rgba(79,203,143,0)}}
+.done{width:120px;height:120px;border-radius:50%;margin:40px auto 0;display:flex;align-items:center;justify-content:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 40px rgba(227,193,122,.15)}@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;color:var(--gold)}
+.lthumb{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--line)}
+.player{position:fixed;inset:0;background:#000;z-index:40;display:flex;flex-direction:column}
+.player video{width:100%;flex:1;min-height:0;background:#000}
+.champ{border-radius:22px;padding:14px;color:var(--ink);position:relative;overflow:hidden;border:1px solid rgba(227,193,122,.25)}
+.champ .bg{position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%}
+.champ .cav{position:relative;width:50px;height:50px;border-radius:50%;font-family:Inter,sans-serif;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:12px}
+.chk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;font-weight:800}
+.drop{width:100%;height:96px;border:1.5px dashed rgba(227,193,122,.45);border-radius:20px;background:rgba(227,193,122,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;margin-top:14px;color:var(--ink)}
+.loading{padding:60px 0;text-align:center;color:var(--mut)}
+.spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);border-radius:50%;margin:0 auto 10px;animation:rt .8s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{flex:1;min-width:40px}.days input{display:none}.days span{display:block;text-align:center;padding:9px 0;border-radius:10px;border:1px solid var(--bd);font-size:13px;font-weight:600;background:rgba(255,255,255,.04)}.days input:checked+span{background:linear-gradient(135deg,#F2D592,#C99A4B);color:#1C1608;border-color:transparent}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}table.dt td,table.dt th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}table.dt th{color:var(--mut);font-weight:600;font-size:12px}table.dt tr{cursor:pointer}
+.r{text-align:right!important}
+</style>
 </head>
 <body>
-  <div id="app">
+<div id="app"><div class="loading"><div class="spin"></div>Yuklanmoqda...</div></div>
+<div id="nav"></div>
+<div id="layer"></div>
+<script>
+const tg = window.Telegram && Telegram.WebApp;
+try { tg.ready(); tg.expand(); tg.setHeaderColor('#0B261C'); tg.setBackgroundColor('#071711'); } catch (e) {}
+const $app = document.getElementById('app'), $nav = document.getElementById('nav'), $layer = document.getElementById('layer');
+let ME = null, SKEW = 0;
+const WD = ['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const WDS = ['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+const MO = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const MOC = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const KL = {in:'Keldim', lunch_out:'Abedga chiqdim', lunch_in:'Abeddan qaytdim', out:'Ketdim'};
 
-    <!-- YUKLANISH -->
-    <div id="screen-loading" class="fullscreen">
-      <div class="loader">Yuklanmoqda…</div>
-    </div>
+/* ───────── yordamchilar ───────── */
+const I = {
+  logo:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3C17A" stroke-width="2.4" stroke-linecap="round"><path d="M6 15a4 4 0 1 1 6-3.5 4 4 0 1 0 6-3.5"/></svg>',
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  grow:'<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  team:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21c0-3-1.8-5.6-4.5-6.6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-7"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  inn:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/>',
+  coffee:'<path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>', chevl:'<path d="m15 6-6 6 6 6"/>',
+  dl:'<path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>', up:'<path d="M12 15V3m-5 5 5-5 5 5"/><path d="M5 21h14"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>', del:'<path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="m18 9-6 6M12 9l6 6"/>',
+  play:'<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+};
+const ic = (n, s = 22, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const AVC = [['rgba(227,193,122,.16)','#E9CC8E'],['rgba(79,203,143,.16)','#7FE0AE'],['rgba(134,182,255,.16)','#A9CBFF'],['rgba(196,151,255,.16)','#D2B4FF'],['rgba(255,133,119,.15)','#FFA597'],['rgba(98,214,220,.15)','#8EE6EA']];
+function avc(name){let h=0;for(const c of String(name))h=(h*31+c.charCodeAt(0))>>>0;return AVC[h%AVC.length]}
+function ini(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('').toUpperCase()}
+function av(name, size = 38, fs = 13, extra = ''){const [b,c]=avc(name);return `<div class="av" style="width:${size}px;height:${size}px;background:${b};color:${c};font-size:${fs}px;${extra}">${esc(ini(name))}</div>`}
+const NAMES = {};
+const remember = list => (list || []).forEach(x => { if (x && x.id) NAMES[x.id] = x.name; });
+function hap(t){try{t==='tap'?tg.HapticFeedback.impactOccurred('light'):tg.HapticFeedback.notificationOccurred(t)}catch(e){}}
+function toast(msg, ms = 2600){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+const pad2 = n => String(n).padStart(2,'0');
+const isoToday = () => { const d = srvNow(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; };
+const curMonth = () => isoToday().slice(0,7);
+function uzDate(iso){const d=new Date(iso+'T00:00');return `${WD[d.getDay()]}, ${d.getDate()}-${MO[d.getMonth()]}`}
+function uzMonth(m){const [y,mm]=m.split('-');return `${MOC[+mm-1]} ${y}`}
+function ddmm(iso){const [y,m,d]=iso.split('-');return `${d}.${m}.${y}`}
+const hm = s => { const [h,m] = s.split(':'); return +h*60 + +m; };
+const fmtM = m => `${pad2(Math.floor(m/60))}:${pad2(m%60)}`;
+function dur(sec){sec=Math.round(sec||0);const m=Math.floor(sec/60);return m>=60?`${Math.floor(m/60)} soat ${m%60} daq`:`${m} daq`}
+function setSkew(hms){ if(!hms) return; const [h,m,s]=hms.split(':').map(Number); const d=new Date(); let diff=(h*3600+m*60+s)-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()); if(diff>43200)diff-=86400; if(diff<-43200)diff+=86400; SKEW=diff*1000; }
+const srvNow = () => new Date(Date.now() + SKEW);
+const ov = (a, b, c, d) => Math.max(0, Math.min(b, d) - Math.max(a, c));
+const schedMin = (a, b, s) => ov(a, b, hm(s.work_start), hm(s.lunch_start)) + ov(a, b, hm(s.lunch_end), hm(s.work_end));
+const nowMin = () => { const d = srvNow(); return d.getHours()*60 + d.getMinutes(); };
 
-    <!-- RO'YXATDAN O'TISH -->
-    <div id="screen-register" class="fullscreen" hidden>
-      <div class="reg-box">
-        <div class="reg-logo">◈</div>
-        <h1 class="reg-title">INTIZOM</h1>
-        <p class="reg-sub">Kirish uchun ro'yxatdan o'ting. Admin arizangizni ko'rib chiqadi.</p>
-        <label class="field-label">Ism familiya</label>
-        <input id="regName" class="field" type="text" placeholder="Masalan: Jahongir Aliyev" autocomplete="name" />
-        <label class="field-label">Telefon raqam</label>
-        <input id="regPhone" class="field" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel" />
-        <button id="regSubmit" class="btn-primary">Ariza yuborish</button>
-        <div id="regError" class="field-error" hidden></div>
-      </div>
-    </div>
+async function api(path, body, opt = {}){
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), opt.timeout || 20000);
+  const h = {'X-Init-Data': tg ? tg.initData : ''};
+  if (E.token) h['X-Emp-Token'] = E.token;
+  if (body !== undefined) h['Content-Type'] = 'application/json';
+  try {
+    const r = await fetch(path, {method: body !== undefined ? 'POST' : 'GET', headers: h, body: body !== undefined ? JSON.stringify(body) : undefined, signal: ctl.signal});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 440) { E.expired(); throw new Error(j.detail || 'Vaqt tugadi'); }
+    if (!r.ok) throw new Error(j.detail || ('Xatolik ' + r.status));
+    return j;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error("Internet sekin — qayta urinib ko'ring");
+    if (e instanceof TypeError) throw new Error("Server bilan aloqa yo'q");
+    throw e;
+  } finally { clearTimeout(tm); }
+}
+function loading(){ $app.innerHTML = '<div class="loading"><div class="spin"></div>Yuklanmoqda...</div>'; }
+function failed(e, retry){ $app.innerHTML = `<div class="pg"><div class="card center" style="padding:28px 16px"><div style="color:var(--bad)">${ic('alert',36)}</div><div class="hd" style="font-size:17px;margin-top:8px">Yuklab bo'lmadi</div><div class="sub">${esc(e.message)}</div><button class="btn s" style="margin-top:14px" onclick="${retry}">Qayta urinish</button></div></div>`; }
 
-    <!-- KUTISH -->
-    <div id="screen-pending" class="fullscreen" hidden>
-      <div class="status-box">
-        <div class="status-icon pending">⏳</div>
-        <h2>Ariza yuborildi</h2>
-        <p>Admin tasdig'ini kutmoqdasiz. Tasdiqlangach ilova ochiladi.</p>
-        <button id="pendingRefresh" class="btn-ghost">Holatni yangilash</button>
-      </div>
-    </div>
+/* ───────── sheet ───────── */
+function sheet(html, onClose){
+  const el = document.createElement('div'); el.className = 'shade';
+  el.innerHTML = `<div class="sheet"><div class="grab"></div>${html}</div>`;
+  el.addEventListener('click', ev => { if (ev.target === el) closeSheet(); });
+  el._onClose = onClose; $layer.innerHTML = ''; $layer.appendChild(el); return el;
+}
+function closeSheet(){ const el = $layer.firstChild; if (el) { el._onClose && el._onClose(); el.remove(); } }
+function confirmSheet(text, okText, fn, danger){
+  sheet(`<div class="hd" style="font-size:18px">${esc(text)}</div><div class="g2" style="margin-top:16px"><button class="btn gh" onclick="closeSheet()">Bekor</button><button class="btn ${danger?'dg':''}" id="cfOk">${esc(okText)}</button></div>`);
+  document.getElementById('cfOk').onclick = () => { closeSheet(); fn(); };
+}
+function navBar(items, active, onPick){
+  $nav.innerHTML = `<div class="nav"><div style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([k,l,icn,badge]) =>
+    `<a class="${k===active?'on':''}" data-k="${k}">${ic(icn,23)}${l}${badge?`<span class="dot">${badge}</span>`:''}</a>`).join('')}</div></div>`;
+  $nav.querySelectorAll('a').forEach(a => a.onclick = () => { hap('tap'); onPick(a.dataset.k); });
+}
+function brand(right = ''){ return `<div class="top"><div class="logo">${I.logo}</div><div class="hd" style="font-size:26px">Ilmoq</div>${right}</div>`; }
 
-    <!-- RAD ETILGAN -->
-    <div id="screen-rejected" class="fullscreen" hidden>
-      <div class="status-box">
-        <div class="status-icon rejected">✕</div>
-        <h2>Ariza rad etildi</h2>
-        <p>Afsuski, arizangiz qabul qilinmadi. Admin bilan bog'laning.</p>
-      </div>
-    </div>
+/* ───────── boot ───────── */
+async function boot(){
+  try { ME = await api('/api/me'); }
+  catch (e) { failed(e, 'boot()'); return; }
+  if (ME.role === 'admin') A.show('home');
+  else if (ME.role === 'kiosk') K.home();
+  else $app.innerHTML = `${brand()}<div class="pg"><div class="card center" style="padding:30px 18px"><div style="color:var(--bad)">${ic('alert',40)}</div><div class="hd" style="font-size:19px;margin-top:8px">Bu akkauntga ruxsat yo'q</div><div class="sub">Admin bu akkauntni ishxona akkaunti qilib qo'shishi kerak.</div><div class="tile" style="margin-top:16px"><span class="xs mut">Akkaunt ID</span><b class="mono">${ME.uid}</b></div></div></div>`;
+}
 
-    <!-- ASOSIY ILOVA -->
-    <div id="screen-main" hidden>
-      <header class="topbar">
-        <div class="brand">
-          <span class="brand-mark">◈</span>
-          <span class="brand-name">INTIZOM</span>
+/* ═══════════════ KIOSK: kirish (umumiy akkaunt) ═══════════════ */
+const K = {
+  emps: [], sel: null, pin: '', clk: null,
+  async home(){
+    E.stop(); $nav.innerHTML = ''; closeSheet(); loading();
+    let r; try { r = await api('/api/kiosk/employees'); } catch (e) { failed(e, 'K.home()'); return; }
+    setSkew(r.now); this.emps = r.employees;
+    $app.innerHTML = `${brand(`<div class="sp"></div><div class="sm mut">${uzDate(r.date)}</div>`)}
+      ${ME.role==='admin'?`<div style="padding:10px 16px 0"><button class="btn gh s" onclick="A.show('home')">${ic('chevl',18)} Admin panelga qaytish</button></div>`:''}
+      <div class="center" style="padding:22px 16px 0"><div class="hd" id="kClock" style="font-size:48px;letter-spacing:-1px">--:--</div><div class="sub" style="font-size:14px">Kim siz? Ismingizni tanlang</div></div>
+      ${this.emps.length > 9 ? `<div style="padding:14px 16px 0"><div style="position:relative"><span style="position:absolute;left:14px;top:14px;color:var(--mut2)">${ic('search',18)}</span><input class="inp" style="padding-left:42px" placeholder="Ism bo'yicha qidirish" oninput="K.filter(this.value)"></div></div>` : ''}
+      <div class="g3" style="padding:16px 16px 0;gap:10px">${this.emps.map(e => `<button class="etile" data-n="${esc(e.name.toLowerCase())}" onclick="K.pick(${e.id})">${av(e.name)}<span>${esc(e.name.split(' ')[0])}${e.name.split(' ')[1]?' '+esc(e.name.split(' ')[1][0])+'.':''}</span></button>`).join('')}</div>
+      ${this.emps.length ? '' : `<div class="pg"><div class="card empty">Hali xodim qo'shilmagan.<br>Admin panelda xodim qo'shing.</div></div>`}`;
+    this.tick(); clearInterval(this.clk); this.clk = setInterval(() => this.tick(), 1000);
+  },
+  tick(){ const c = document.getElementById('kClock'); if (!c) { clearInterval(this.clk); return; } const d = srvNow(); c.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; },
+  filter(v){ v = v.toLowerCase().trim(); document.querySelectorAll('.etile').forEach(el => el.style.display = el.dataset.n.includes(v) ? '' : 'none'); },
+  pick(id){
+    this.sel = this.emps.find(e => e.id === id); this.pin = ''; hap('tap');
+    sheet(`<div class="center">${av(this.sel.name,56,19,'margin:0 auto')}<div class="hd" style="font-size:19px;margin-top:8px">${esc(this.sel.name)}</div><div class="sub">4 xonali parolingizni kiriting</div></div>
+      <div class="dots" id="kDots"></div>
+      <div class="pin">${[1,2,3,4,5,6,7,8,9].map(n => `<button onclick="K.key('${n}')">${n}</button>`).join('')}<button class="t" onclick="closeSheet()">Bekor</button><button onclick="K.key('0')">0</button><button class="t" aria-label="O'chirish" onclick="K.key('del')">${ic('del',24)}</button></div>
+      <div class="center xs mut" style="margin-top:12px">Amaldan keyin ilova avtomatik chiqadi — keyingi xodim kiradi</div>`);
+    this.dots();
+  },
+  dots(){ const d = document.getElementById('kDots'); if (d) d.innerHTML = [0,1,2,3].map(i => `<i class="${i < this.pin.length ? 'f' : ''}"></i>`).join(''); },
+  async key(k){
+    hap('tap');
+    if (k === 'del') this.pin = this.pin.slice(0, -1); else if (this.pin.length < 4) this.pin += k;
+    this.dots();
+    if (this.pin.length === 4) {
+      try { const r = await api('/api/kiosk/login', {employee_id: this.sel.id, pin: this.pin}); closeSheet(); E.start(r); }
+      catch (e) { hap('error'); toast(e.message); this.pin = ''; this.dots(); const d = document.getElementById('kDots'); d && (d.classList.add('shake'), setTimeout(() => d.classList.remove('shake'), 400)); }
+    }
+  }
+};
+
+/* ═══════════════ XODIM ILOVASI ═══════════════ */
+const E = {
+  token: null, me: null, tab: 'home', idle: null, live: null, playing: false,
+  start(r){ this.token = r.token; this.me = r; setSkew(r.now); this.tab = 'home'; clearInterval(K.clk); this.show('home'); },
+  stop(){ this.token = null; this.me = null; clearTimeout(this.idle); clearInterval(this.live); clearInterval(this.outTimer); },
+  touch(){ clearTimeout(this.idle); if (!this.token || this.playing) return; this.idle = setTimeout(() => this.logout(), 90000); },
+  expired(){ if (this.token) { this.stop(); toast('Vaqt tugadi — qaytadan kiring'); K.home(); } },
+  async logout(){ const t = this.token; this.stop(); if (t) fetch('/api/emp/logout', {method:'POST', headers:{'X-Emp-Token': t}}).catch(()=>{}); K.home(); },
+  show(tab){
+    this.tab = tab; this.touch(); clearInterval(this.live); closeSheet();
+    navBar([['home','Asosiy','home'],['grow',"O'sish",'grow'],['team','Jamoa','team'],['prof','Profil','user']], tab, k => this.show(k));
+    window.scrollTo(0, 0); loading();
+    ({home: () => this.home(), grow: () => this.grow(), team: () => this.team(), prof: () => this.prof()})[tab]().catch(e => failed(e, `E.show('${tab}')`));
+  },
+  header(){ return brand(`<div class="sp"></div><button class="btn gh s" style="height:36px" onclick="E.logout()">${ic('out',16)} Chiqish</button>`); },
+
+  /* ── Asosiy ── */
+  async home(){
+    const s = await api('/api/emp/state'); setSkew(s.now); this.me = {...this.me, ...s};
+    const ws = hm(s.work_start), we = hm(s.work_end), ls = hm(s.lunch_start), le = hm(s.lunch_end), t = s.times, cur = nowMin();
+    const greet = cur < 11*60 ? 'Xayrli tong' : cur < 17*60 ? 'Xayrli kun' : 'Xayrli kech';
+    let body = '';
+    if (s.holiday && !t.in) {
+      body = `<div class="card center" style="padding:30px 20px"><div class="done" style="margin:0 auto;width:84px;height:84px;background:rgba(227,193,122,.14);color:var(--gold)">${ic('trophy',40,2)}</div><div class="hd" style="font-size:26px;margin-top:14px">Bugun bayram</div><div class="sub" style="font-size:15px">${esc(s.holiday)} — yaxshi dam oling!</div></div>`;
+    } else if (!t.in) {
+      const diff = ws - cur, lateNow = schedMin(ws, cur, s);
+      const sub = s.dayoff ? 'Bugun dam olish kuni' : diff > 0 ? `Ish boshlanishiga ${diff >= 60 ? Math.floor(diff/60)+' soat '+(diff%60)+' daq' : diff+' daqiqa'} qoldi` : cur < we ? `<span style="color:var(--bad);font-weight:600">${lateNow} daqiqa kechikyapsiz</span>` : 'Ish vaqti tugagan';
+      body = `<div class="card center" style="padding:28px 20px"><div class="hd" id="eClock" style="font-size:46px;letter-spacing:-1px">--:--</div><div class="sub" style="font-size:14px">${sub}</div>
+        <button class="btn acc xl full" style="margin-top:22px" onclick="E.mark('in')">${ic('inn',24,2.2)} Keldim</button></div>`;
+    } else if (t.out) {
+      body = `<div class="card center" style="padding:26px 20px"><div class="done" style="margin:0 auto;width:84px;height:84px;background:var(--acl);color:var(--acd)">${ic('check',40,2.6)}</div><div class="hd" style="font-size:20px;margin-top:12px">Bugungi ish yakunlandi</div><div class="sub">Rahmat! Ertaga ko'rishguncha.</div>
+        <div class="g3" style="margin-top:16px;text-align:left">${this.tiles(s)}</div></div>`;
+    } else {
+      const inLunch = t.lunch_out && !t.lunch_in;
+      const left = Math.max(0, we - cur);
+      body = `<div class="card" style="box-shadow:0 10px 40px rgba(0,0,0,.25)">
+        <div style="display:flex;align-items:center;gap:8px"><span class="live" style="${inLunch?'background:#F5B83D':''}"></span><span style="font-size:13px;font-weight:600;color:${inLunch?'var(--warn)':'var(--acd)'}">${inLunch?'Abeddasiz':'Ishdasiz'}</span><span class="sp"></span>
+        <span class="xs mut" id="eLeft">${left ? `Ketishgacha <b style="color:var(--ink)">${Math.floor(left/60)} soat ${left%60} daq</b>` : '<b style="color:var(--acd)">Ish vaqti tugadi</b>'}</span></div>
+        <div class="track">
+          <div style="position:absolute;left:0;right:0;top:44px;height:6px;border-radius:6px;background:rgba(255,255,255,.1)"></div>
+          <div style="position:absolute;left:${(ls-ws)/(we-ws)*100}%;width:${(le-ls)/(we-ws)*100}%;top:44px;height:6px;background:repeating-linear-gradient(90deg,rgba(242,185,92,.8) 0 4px,rgba(242,185,92,.25) 4px 8px)"></div>
+          <div id="eFill" style="position:absolute;left:0;top:44px;height:6px;border-radius:6px;background:linear-gradient(90deg,#C99A4B,#F2D592);box-shadow:0 0 10px rgba(227,193,122,.5);transition:width 1s"></div>
+          <div class="walker ${inLunch?'idle':''}" id="eWalk"><svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="#E3C17A" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="5" r="4" fill="#E3C17A" stroke="none"/><path d="M12 10v12M12 13l-5 5M12 13l5 4"/><path class="la" d="M12 22v15"/><path class="lb" d="M12 22v15"/></svg></div>
+          <div class="xs mut" style="position:absolute;left:0;top:58px">${s.work_start}</div>
+          <div class="xs" style="position:absolute;left:${(ls-ws)/(we-ws)*100}%;top:58px;color:var(--warn)">Abed</div>
+          <div class="xs mut" style="position:absolute;right:0;top:58px">${s.work_end}</div>
         </div>
-        <div class="score-chip" id="totalPoints">— ball</div>
-      </header>
+        <div class="g3" style="margin-top:14px">${this.tiles(s)}</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+          <button class="btn xl full" ${s.allowed.includes('out')?'':'disabled'} onclick="E.mark('out')">${ic('out',22,2.2)} Ketdim</button>
+          <div class="g2"><button class="btn gh" ${s.allowed.includes('lunch_out')?'':'disabled'} onclick="E.mark('lunch_out')">${ic('coffee',18)} Abedga chiqdim</button><button class="btn gh" ${s.allowed.includes('lunch_in')?'':'disabled'} onclick="E.mark('lunch_in')">${ic('back',18)} Abeddan qaytdim</button></div>
+          ${cur < we ? `<div class="note" style="margin-top:0">${ic('alert',16)}<span>${s.work_end} dan oldin ketsangiz, sababini yozish so'raladi va qolgan daqiqalar oylikdan ayiriladi. «Ketdim» bosilmasa — yarim kunlik ayiriladi.</span></div>` : ''}
+        </div>`;
+    }
+    $app.innerHTML = `${this.header()}<div class="pg" style="padding-top:16px"><div class="hd" style="font-size:24px">${greet}, ${esc(s.name.split(' ')[0])}</div>
+      <div class="sub" style="font-size:14px">${uzDate(s.date)} · Ish ${s.work_start}–${s.work_end} · Abed ${s.lunch_start}–${s.lunch_end}</div>
+      ${s.short ? `<div class="note">${ic('clock',16)}<span>Bugun qisqa kun${s.short?': '+esc(s.short):''} — ish ${s.work_end} da tugaydi.</span></div>` : ''}
+      ${s.undo ? `<div class="card" style="display:flex;align-items:center;gap:12px;border-color:rgba(255,133,119,.35)"><div class="sp"><div style="font-weight:600;font-size:14px">«${esc(s.undo.label)}» bosildi</div><div class="xs mut">Xato bo'lsa bekor qiling · <b id="uLeft">${s.undo.left}</b> soniya</div></div><button class="btn dg s" onclick="E.undo()">Bekor qilish</button></div>` : ''}
+      ${body}</div>`;
+    this.liveTick(s); this.live = setInterval(() => this.liveTick(s), 1000);
+    if (s.undo) { let left = s.undo.left; const iv = setInterval(() => { const el = document.getElementById('uLeft'); left--; if (!el || left <= 0) { clearInterval(iv); if (el) this.show('home'); return; } el.textContent = left; }, 1000); }
+  },
+  tiles(s){
+    const t = s.times, le = hm(s.lunch_end), we = hm(s.work_end);
+    const late = t.in ? schedMin(hm(s.work_start), hm(t.in), s) : 0;
+    const a = t.in ? (late > s.grace ? `<span style="color:var(--bad)">${late} daq kech</span>` : `<span style="color:var(--acd)">O'z vaqtida</span>`) : '';
+    const b = t.lunch_in ? (hm(t.lunch_in) > le ? `<span style="color:var(--bad)">${schedMin(le, hm(t.lunch_in), s)} daq kech</span>` : `<span style="color:var(--acd)">${t.lunch_in} qaytdi</span>`) : t.lunch_out ? '<span style="color:var(--warn)">abedda</span>' : '<span class="mut">—</span>';
+    const early = t.out ? schedMin(hm(t.out), we, s) : 0;
+    const c = t.out ? (early ? `<span style="color:var(--bad)">${early} daq erta</span>` : `<span style="color:var(--acd)">Vaqtida</span>`) : '<span class="mut">kutilmoqda</span>';
+    return `<div class="tile"><span class="xs mut">Keldi</span><b>${t.in||'—:—'}</b><span class="xs" style="font-weight:600">${a}</span></div>
+      <div class="tile"><span class="xs mut">Abed</span><b>${t.lunch_out||'—:—'}</b><span class="xs" style="font-weight:600">${b}</span></div>
+      <div class="tile"><span class="xs mut">Ketdi</span><b style="${t.out?'':'color:var(--mut2)'}">${t.out||'—:—'}</b><span class="xs" style="font-weight:600">${c}</span></div>`;
+  },
+  liveTick(s){
+    const d = srvNow(), c = document.getElementById('eClock');
+    if (c) c.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    const w = document.getElementById('eWalk'); if (!w) return;
+    const ws = hm(s.work_start), we = hm(s.work_end), cur = d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+    const p = Math.max(0, Math.min(100, (cur - ws) / (we - ws) * 100));
+    w.style.left = p + '%'; document.getElementById('eFill').style.width = p + '%';
+    const left = Math.max(0, Math.ceil(we - cur)), el = document.getElementById('eLeft');
+    if (el) el.innerHTML = left ? `Ketishgacha <b style="color:var(--ink)">${Math.floor(left/60)} soat ${left%60} daq</b>` : '<b style="color:var(--acd)">Ish vaqti tugadi</b>';
+  },
+  mark(kind){
+    this.touch();
+    const s = this.me, left = kind === 'out' && !s.dayoff ? schedMin(nowMin(), hm(s.work_end), s) : 0;
+    if (left > 0) {
+      sheet(`<div class="hd" style="font-size:19px">Erta ketyapsiz</div><div class="sub">Ish tugashiga ${left} daqiqa bor. Bu daqiqalar oylikdan ayiriladi. Sababini yozing — rahbarga yuboriladi.</div>
+        <label class="fld"><span>Sabab</span><textarea class="inp" id="eNote" rows="3" placeholder="Masalan: shifokorga boraman"></textarea></label>
+        <div class="g2" style="margin-top:14px"><button class="btn gh" onclick="closeSheet()">Bekor</button><button class="btn" onclick="E.doMark('out', document.getElementById('eNote').value, true)">Ketdim</button></div>`);
+      setTimeout(() => document.getElementById('eNote')?.focus(), 250);
+      return;
+    }
+    this.doMark(kind, '');
+  },
+  async undo(){
+    clearInterval(this.outTimer);
+    try { await api('/api/emp/undo', {}); hap('success'); toast('↩️ Bekor qilindi'); this.show('home'); }
+    catch (e) { hap('error'); toast(e.message); this.show('home'); }
+  },
+  async doMark(kind, note, needNote){
+    if (needNote && note.trim().length < 3) { toast('Sababni yozing'); hap('error'); return; }
+    closeSheet(); document.querySelectorAll('.btn').forEach(b => b.disabled = true);
+    try {
+      const r = await api('/api/emp/mark', {kind, note});
+      hap(r.warn ? 'warning' : 'success'); clearInterval(this.live); $nav.innerHTML = '';
+      const colors = r.warn ? ['var(--warnl)','var(--warn)','alert'] : ['var(--acl)','var(--acd)','check'];
+      const titles = {in:'Xush kelibsiz!', lunch_out:'Yoqimli ishtaha!', lunch_in:'Qaytganingiz bilan!', out:'Xayr, yaxshi dam oling!'};
+      $app.innerHTML = `<div class="pg center"><div class="done" style="background:${colors[0]};color:${colors[1]}">${ic(colors[2],58,2.6)}</div>
+        <div class="hd" style="font-size:24px;margin-top:20px">${titles[kind]}</div><div class="hd" style="font-size:18px;margin-top:6px">${esc(this.me.name)}</div>
+        <div style="font-size:17px;margin-top:4px">${esc(r.message)}</div>${r.warn ? `<div class="pill bd" style="margin-top:12px;font-size:13px">${esc(r.warn)}</div>` : ''}
+        <button class="btn dg" style="margin-top:26px;padding:0 22px" onclick="E.undo()">${ic('back',18)} Xato bosdim — bekor qilish</button>
+        <div class="sub" style="margin-top:14px">Ilova <b id="sLeft">8</b> soniyadan keyin avtomatik chiqadi</div></div>`;
+      clearTimeout(this.idle); let left = 8;
+      this.outTimer = setInterval(() => { left--; const el = document.getElementById('sLeft'); if (el) el.textContent = left; if (left <= 0) { clearInterval(this.outTimer); this.logout(); } }, 1000);
+    } catch (e) { hap('error'); toast(e.message); this.show('home'); }
+  },
 
-      <nav class="tabs" id="mainTabs">
-        <button class="tab active" data-tab="home">Bosh</button>
-        <button class="tab" data-tab="challenges">Challenge</button>
-        <button class="tab" data-tab="board">Reyting</button>
-        <button class="tab" data-tab="admin" id="adminTab" hidden>Admin</button>
-      </nav>
+  /* ── O'sish ── */
+  async grow(){
+    const r = await api('/api/emp/lessons'); this.lessons = r.lessons; this.cat = this.cat || 'Hammasi';
+    const g = r.growth, C = 2 * Math.PI * 35, cats = this.cats = ['Hammasi', ...new Set(r.lessons.map(l => l.category).filter(Boolean))];
+    $app.innerHTML = `${this.header()}<div class="pg" style="padding-top:16px"><h1 class="h1">O'sish</h1><div class="sub">Darslarni oxirigacha ko'ring — o'tkazib yuborilgani hisobga olinmaydi</div>
+      <div class="card dark" style="display:flex;align-items:center;gap:16px">
+        <div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D592"/><stop offset="1" stop-color="#C99A4B"/></linearGradient></defs><circle cx="42" cy="42" r="35" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/>${g.percent?`<circle cx="42" cy="42" r="35" fill="none" stroke="url(#gGold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*g.percent/100} ${C}" transform="rotate(-90 42 42)"/>`:''}</svg><b>${g.percent}%</b></div>
+        <div><div class="xs mut">${uzMonth(r.month)}</div><div class="hd" style="font-size:19px;margin-top:2px">${g.done} / ${g.total} dars ko'rildi</div><div class="xs mut" style="margin-top:4px">Jami ${dur(r.watched_seconds)} o'qildi</div></div></div>
+      ${cats.length > 2 ? `<div class="chips">${cats.map((c, i) => `<button class="chip ${c===this.cat?'on':''}" onclick="E.cat=E.cats[${i}];E.drawLessons()">${esc(c)}</button>`).join('')}</div>` : ''}
+      <div id="eLessons" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"></div></div>`;
+    this.drawLessons();
+  },
+  drawLessons(){
+    this.touch();
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.textContent === this.cat));
+    const L = this.lessons.filter(l => this.cat === 'Hammasi' || l.category === this.cat);
+    const th = [['rgba(227,193,122,.14)','#E9CC8E'],['rgba(79,203,143,.14)','#7FE0AE'],['rgba(134,182,255,.14)','#A9CBFF'],['rgba(196,151,255,.14)','#D2B4FF']];
+    document.getElementById('eLessons').innerHTML = L.length ? L.map((l, i) => {
+      const [b, c] = th[l.id % th.length];
+      const right = l.status === 'done' ? '<span class="pill ok">Ko\'rildi</span>' : l.status === 'skipped' ? '<span class="pill bd">Hisoblanmadi</span>' : l.status === 'progress' ? `<span class="xs" style="font-weight:700;color:var(--acd);text-align:right">Davom<br>ettirish</span>` : '<span class="pill dk">Yangi</span>';
+      return `<div class="card" style="margin:0;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer;${l.status==='done'?'opacity:.8':''}" onclick="E.play(${l.id})">
+        <div class="lthumb" style="background:${l.status==='done'?'rgba(255,255,255,.06)':b};color:${c}">${l.status==='done'?ic('check',24,2.6):ic('play',24)}</div>
+        <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14.5px">${esc(l.title)}</div><div class="xs mut" style="margin-top:2px">${l.category?esc(l.category)+' · ':''}${dur(l.duration)}</div>
+        ${l.status==='skipped'?'<div class="xs" style="color:var(--bad);font-weight:600;margin-top:6px">O\'tkazib yuborildi — qayta ko\'ring</div>':''}
+        ${l.status==='progress'||l.status==='skipped'?`<div class="bar" style="margin-top:8px"><i style="width:${l.percent}%"></i></div>`:''}</div>${right}</div>`;
+    }).join('') : `<div class="card empty" style="margin:0">Hali dars yuklanmagan</div>`;
+  },
+  play(id){
+    const l = this.lessons.find(x => x.id === id); if (!l) return;
+    hap('tap'); this.playing = true; clearTimeout(this.idle);
+    const cov = (l.coverage || '').split('').map(c => c === '1');
+    let maxReached = cov.lastIndexOf(true), last = -1, pending = new Set(), skipped = false, sending = false;
+    const el = document.createElement('div'); el.className = 'player';
+    el.innerHTML = `<div style="display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 12px;color:#fff">
+        <button class="btn s" style="background:rgba(255,255,255,.12);color:#fff;box-shadow:none" id="pBack">${ic('chevl',18)} Orqaga</button><div style="flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.title)}</div><span class="pill" id="pPct" style="background:rgba(255,255,255,.12);color:#E3C17A">${l.percent}%</span></div>
+      <video id="pVid" playsinline webkit-playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="metadata" src="/media/${l.id}?t=${encodeURIComponent(this.token)}"></video>
+      <div style="padding:12px 16px max(16px,env(safe-area-inset-bottom));color:var(--mut);font-size:12.5px">${l.description?esc(l.description)+'<br>':''}Oldinga o'tkazib yuborilgan qism hisoblanmaydi. Dars 95% ko'rilganda «Ko'rildi» bo'ladi.</div>`;
+    document.body.appendChild(el);
+    const v = el.querySelector('#pVid');
+    const send = async (final) => {
+      if (sending && !final) return;
+      const secs = [...pending]; pending.clear(); if (!secs.length && !skipped && !final) return;
+      sending = true;
+      try { const r = await api('/api/emp/progress', {lesson_id: l.id, secs, duration: Math.floor(v.duration || l.duration || 0), skipped});
+        if (r.percent !== undefined) { el.querySelector('#pPct').textContent = r.percent + '%'; l.percent = r.percent; }
+        if (r.completed && l.status !== 'done') { l.status = 'done'; hap('success'); toast("🎓 Dars to'liq ko'rildi!"); }
+      } catch (e) { secs.forEach(s => pending.add(s)); } finally { sending = false; }
+    };
+    v.addEventListener('timeupdate', () => {
+      if (v.seeking || v.paused) return;
+      const s = Math.floor(v.currentTime);
+      if (last >= 0 && s >= last && s - last <= 2) { for (let i = last; i <= s; i++) if (!cov[i]) { cov[i] = true; pending.add(i); } }
+      last = s; if (s > maxReached) maxReached = s;
+      if (pending.size >= 10) send();
+    });
+    v.addEventListener('seeking', () => {
+      const s = Math.floor(v.currentTime);
+      if (s > maxReached + 3 && !cov[s]) { skipped = true; toast("Oldinga o'tkazildi — bu qism hisoblanmaydi", 2200); }
+      last = -1;
+    });
+    v.addEventListener('pause', () => send()); v.addEventListener('ended', () => send(true));
+    const iv = setInterval(() => send(), 15000);
+    el.querySelector('#pBack').onclick = async () => { clearInterval(iv); v.pause(); await send(true); el.remove(); this.playing = false; this.touch(); this.show('grow'); };
+    v.play().catch(() => {});
+  },
 
-      <main class="content">
-        <section class="view active" id="view-home">
-          <div id="myChallenges"></div>
-          <div class="empty" id="homeEmpty" hidden>
-            <div class="empty-icon">◇</div>
-            <p>Hali challenge tanlamagansiz.</p>
-            <button class="btn-ghost" data-goto="challenges">Challenge tanlash</button>
-          </div>
-        </section>
+  /* ── Jamoa ── */
+  async team(){
+    const r = await api('/api/emp/team'); this.teamData = r; this.teamTab = this.teamTab || 'time';
+    $app.innerHTML = `${this.header()}<div class="pg" style="padding-top:16px">${teamView(r, this.teamTab, 'E')}</div>`;
+  },
 
-        <section class="view" id="view-challenges">
-          <p class="section-hint">Challenge tanlang va har kuni belgilang.</p>
-          <div id="challengeList"></div>
-        </section>
+  /* ── Profil ── */
+  async prof(){
+    const r = await api('/api/emp/profile'), p = r.report || {}, g = r.growth;
+    const row = (label, sub, val) => `<div class="li"><div class="sp" style="font-size:14px">${label}${sub?` <span class="xs mut">· ${sub}</span>`:''}</div><b style="color:${val?'var(--bad)':'var(--mut)'};font-weight:${val?700:600}">${val?'−'+money(val):'0'}</b></div>`;
+    const st = {pending:['Kutilmoqda','wr'],approved:['Tasdiqlandi','ok'],rejected:['Rad etildi','bd'],seen:["Ko'rildi",'in']};
+    $app.innerHTML = `${this.header()}<div class="pg" style="padding-top:16px">
+      <div style="display:flex;align-items:center;gap:14px">${av(r.name,58,20)}<div><div class="hd" style="font-size:21px">${esc(r.name)}</div><div class="sub">${esc(r.position||'Xodim')}${r.start_date?' · '+ddmm(r.start_date)+' dan':''}</div></div></div>
+      <div class="card dark"><div class="xs mut">${uzMonth(r.month)} uchun hozircha qo'lga</div><div class="hd" style="font-size:30px;margin-top:2px">${money(p.final)} <span style="font-size:16px;color:var(--mut)">so'm</span></div>
+        <div class="g2" style="margin-top:14px"><div class="tile" style="background:rgba(0,0,0,.18)"><span class="xs mut">Oylik</span><b style="font-size:15px">${money(p.salary)}</b></div><div class="tile" style="background:rgba(0,0,0,.18)"><span class="xs mut">Ayirildi</span><b style="font-size:15px;color:#FF8A80">${p.deduction?'−'+money(p.deduction):'0'}</b></div></div></div>
+      <div class="sec">Nima uchun ayirildi</div>
+      <div class="list" style="margin-top:0">
+        ${row('Kechikish', p.late?`${p.late_times} marta, ${p.late} daq`:'', p.ded_late)}
+        ${row('Abeddan kech qaytish', p.lunch_late?`${p.lunch_late} daq`:'', p.ded_lunch)}
+        ${row('Erta ketish', p.other?`${p.other} daq`:'', p.ded_early)}
+        ${row('«Ketdim» bosilmagan', p.forgot_out?`${p.forgot_out} marta, yarim kun`:'', p.ded_forgot)}
+        ${row('Kelmagan kunlar', p.absent?`${p.absent} kun`:'', p.ded_absent)}</div>
+      ${pointsCard(r.points, false)}
+      <div class="g2" style="margin-top:12px"><div class="card" style="margin:0"><div class="xs mut">O'z vaqtida</div><div class="hd" style="font-size:22px">${p.on_time||0} / ${p.present||0} <span class="sm mut" style="font-weight:600">kun</span></div><div class="xs mut">${r.rank?`Reytingda ${r.rank}-o'rin`:''}</div></div>
+        <div class="card" style="margin:0"><div class="xs mut">O'sish</div><div class="hd" style="font-size:22px">${g.percent}%</div><div class="bar" style="margin-top:8px"><i style="width:${g.percent}%"></i></div></div></div>
+      <div class="g2" style="margin-top:12px"><button class="btn gh" onclick="E.history()">${ic('clock',18)} Mening tarixim</button><button class="btn gh" onclick="E.reqForm()">${ic('msg',18)} Rahbarga so'rov</button></div>
+      ${r.requests.length ? `<div class="sec">Mening so'rovlarim</div><div class="list" style="margin-top:0">${r.requests.map(q => `<div class="li" style="align-items:flex-start"><div class="sp"><div style="font-size:14px;font-weight:600">${q.kind==='message'?'Xabar':q.kind==='fix'?'Tuzatish · '+ddmm(q.date_from):'Ruxsat · '+ddmm(q.date_from)+(q.date_to!==q.date_from?' — '+ddmm(q.date_to):'')}</div><div class="xs mut">${esc(q.reason)}</div>${q.reply?`<div class="xs" style="margin-top:4px;color:var(--info)">Javob: ${esc(q.reply)}</div>`:''}</div><span class="pill ${st[q.status][1]}">${st[q.status][0]}</span></div>`).join('')}</div>` : ''}
+    </div>`;
+  },
+  async history(){
+    this.touch(); window.scrollTo(0, 0); loading();
+    let r; try { r = await api('/api/emp/history'); } catch (e) { failed(e, 'E.history()'); return; }
+    this.hist = r.days;
+    const S = {present:null, absent:['Kelmadi','bd'], leave:["Ta'til",'in'], dayoff:['Dam olish','mu'], holiday:['Bayram','dk'], waiting:['Kutilmoqda','mu']};
+    $app.innerHTML = `${this.header()}<div class="pg" style="padding-top:14px"><button class="btn gh s" onclick="E.show('prof')">${ic('chevl',18)} Profil</button>
+      <h1 class="h1" style="margin-top:12px">Mening tarixim</h1><div class="sub">${uzMonth(r.month)} · xato ko'rsangiz, kunni bosib tuzatish so'rang</div>
+      <div class="list">${r.days.map((d, i) => { const t = d.times, m = d.late + d.lunch_late + d.other, dt = new Date(d.date+'T00:00'), st = S[d.status];
+        const fine = Math.round(m * r.per_min) + (d.forgot_out ? Math.round(r.daily/2) : 0) + (d.status==='absent' ? r.daily : 0);
+        return `<div class="li tap" onclick="E.fixForm(${i})"><div style="width:44px;text-align:center"><div class="hd" style="font-size:22px;line-height:1">${d.date.slice(8)}</div><div class="xs mut">${WDS[(dt.getDay()+6)%7]}</div></div>
+          <div class="sp" style="min-width:0">${d.status==='present' ? `<div style="font-size:14px;font-weight:600">${t.in||'—'} → ${t.out||(d.forgot_out?'<span style="color:var(--bad)">bosilmagan</span>':'<span class="mut">hali ishda</span>')}</div><div class="xs mut">${t.lunch_out?`Abed ${t.lunch_out}–${t.lunch_in||'?'}`:'Abed belgilanmagan'}${m?` · <span style="color:var(--bad)">${m} daq</span>`:''}</div>` : `<span class="pill ${st?st[1]:'mu'}">${st?st[0]:''}</span>`}
+          ${d.fix_pending?'<div class="xs" style="color:var(--gold);margin-top:2px">🛠 Tuzatish so\'ralgan</div>':''}</div>
+          <div class="r" style="font-size:13px;font-weight:700;color:${fine?'var(--bad)':'var(--mut)'}">${fine?'−'+money(fine):''}</div></div>`; }).join('') || '<div class="empty">Hali ma\'lumot yo\'q</div>'}</div></div>`;
+  },
+  fixForm(i){
+    this.touch(); const d = this.hist[i], t = d.times;
+    sheet(`<div class="hd" style="font-size:22px">Tuzatish so'rash · ${ddmm(d.date)}</div>
+      <div class="tile" style="margin-top:10px;font-size:13.5px">Hozir yozilgan: Keldi <b style="display:inline;font-size:13.5px">${t.in||'—'}</b> · Abed <b style="display:inline;font-size:13.5px">${t.lunch_out||'—'}–${t.lunch_in||'—'}</b> · Ketdi <b style="display:inline;font-size:13.5px">${t.out||'—'}</b></div>
+      <label class="fld"><span>Nima noto'g'ri? To'g'ri vaqtni yozing</span><textarea class="inp" id="fxR" rows="3" placeholder="Masalan: Keldim 08:55 da edi, bosishni unutibman"></textarea></label>
+      <button class="btn full" style="margin-top:14px" onclick="E.sendFix('${d.date}')">Adminga yuborish</button>
+      <div class="xs mut center" style="margin-top:8px">Admin tekshirib, vaqtni tuzatadi</div>`);
+  },
+  async sendFix(day){
+    try { await api('/api/emp/request', {kind: 'fix', day, reason: document.getElementById('fxR').value}); closeSheet(); hap('success'); toast('📨 Adminga yuborildi'); this.history(); } catch (e) { toast(e.message); }
+  },
+  reqForm(kind = 'leave'){
+    this.touch();
+    const t = isoToday();
+    sheet(`<div class="hd" style="font-size:19px">Rahbarga so'rov</div>
+      <div class="seg" style="margin-top:12px"><button class="${kind==='leave'?'on':''}" onclick="E.reqForm('leave')">Ruxsat so'rash</button><button class="${kind==='message'?'on':''}" onclick="E.reqForm('message')">Xabar yozish</button></div>
+      ${kind==='leave'?`<div class="g2"><label class="fld"><span>Qaysi kundan</span><input class="inp" type="date" id="rq1" value="${t}"></label><label class="fld"><span>Qaysi kungacha</span><input class="inp" type="date" id="rq2" value="${t}"></label></div>`:''}
+      <label class="fld"><span>${kind==='leave'?'Sababi':'Xabaringiz'}</span><textarea class="inp" id="rqR" rows="4" placeholder="${kind==='leave'?'Masalan: oilaviy sabab':'Rahbarga yozmoqchi bo\'lgan gapingiz'}"></textarea></label>
+      <button class="btn full" style="margin-top:14px" onclick="E.sendReq('${kind}')">Yuborish</button>`);
+  },
+  async sendReq(kind){
+    const b = {kind, reason: document.getElementById('rqR').value};
+    if (kind === 'leave') { b.date_from = document.getElementById('rq1').value; b.date_to = document.getElementById('rq2').value; }
+    try { await api('/api/emp/request', b); closeSheet(); hap('success'); toast('📨 Rahbarga yuborildi'); this.show('prof'); } catch (e) { toast(e.message); }
+  }
+};
+document.addEventListener('pointerdown', () => E.token && E.touch(), true);
 
-        <section class="view" id="view-board">
-          <div class="board-picker" id="boardPicker"></div>
-          <div id="leaderboard"></div>
-        </section>
+function pointsCard(P, admin, empId){
+  if (!P) return '';
+  const col = P.total >= 5 ? 'var(--bad)' : P.total >= 3 ? 'var(--warn)' : P.total > 0 ? 'var(--gold)' : 'var(--acd)';
+  return `<div class="sec">Jarima ballari</div><div class="card" style="margin-top:0">
+    <div style="display:flex;align-items:center;gap:14px"><div class="hd" style="font-size:44px;line-height:1;color:${col}">${P.total}</div>
+    <div class="sp"><div style="font-weight:600;font-size:14px">${P.total ? 'ball · ' + uzMonth(P.month) : "Bu oy jarima bali yo'q"}</div><div class="xs mut">Kechikish yoki abeddan kech qaytish = +1 ball${P.manual ? ` · admin: ${P.manual > 0 ? '+' : ''}${P.manual}` : ''}</div></div></div>
+    ${P.items.length ? `<div style="margin-top:10px">${P.items.slice(0, admin ? 50 : 8).map(i => `<div class="li" style="padding:9px 0"><div style="width:44px" class="xs mut">${i.day.slice(8)}.${i.day.slice(5,7)}</div><div class="sp" style="font-size:13.5px">${esc(i.reason)}${i.auto ? '' : ` <span class="xs" style="color:var(--gold)">· ${esc(i.by || 'admin')}</span>`}</div><b style="color:${i.points > 0 ? 'var(--bad)' : 'var(--acd)'}">${i.points > 0 ? '+' : ''}${i.points}</b>${admin && !i.auto ? `<button class="btn gh s" style="width:32px;height:32px;padding:0;margin-left:6px" aria-label="O'chirish" onclick="A.delPoint(${i.id},${empId})">${ic('x',14)}</button>` : ''}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
 
-        <section class="view" id="view-admin">
-          <p class="section-hint">Kutayotgan arizalar. Tasdiqlang yoki rad eting.</p>
-          <div id="adminList"></div>
-        </section>
-      </main>
-    </div>
+function teamView(r, tab, who){
+  const tc = r.time_champ, gc = r.growth_champ;
+  const champ = (c, title, icon, bg, bg2, acc, light, line) => `<div class="champ" style="background:${bg}"><div class="bg" style="background:${bg2}"></div>
+    <div style="position:relative;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:${acc};letter-spacing:.4px">${ic(icon,14)} ${title}</div>
+    ${c ? `<div class="cav" style="background:${acc};color:#0B1A12;border:3px solid ${light};box-shadow:0 0 20px ${acc}66">${esc(c.initials)}</div><div class="hd" style="position:relative;font-size:15.5px;margin-top:8px">${esc(c.name)}</div><div style="position:relative;font-size:11.5px;opacity:.75;margin-top:2px">${line}</div>`
+        : `<div style="position:relative;font-size:13px;opacity:.75;margin-top:18px">Hali aniqlanmadi</div>`}</div>`;
+  const list = tab === 'time'
+    ? r.ranking.map((p, i) => `<div class="li" style="${p.me?'background:rgba(227,193,122,.09);margin:0 -10px;padding:11px 10px;border-radius:12px':''}"><div class="hd" style="width:22px;color:${i===0?'var(--warn)':p.me?'var(--acd)':'var(--mut)'}">${i+1}</div>${av(p.name,36,12)}<div class="sp" style="font-weight:${p.me?700:600};font-size:14.5px">${esc(p.name)}${p.me?' <span class="xs" style="color:var(--acd)">· Siz</span>':''}</div><div style="font-size:13px;font-weight:700">${p.on_time}/${p.present}${p.late?` <span class="xs mut" style="font-weight:500">· ${p.late} daq</span>`:''}</div></div>`).join('')
+    : r.growth.map((p, i) => `<div class="li" style="${p.me?'background:rgba(227,193,122,.09);margin:0 -10px;padding:11px 10px;border-radius:12px':''}"><div class="hd" style="width:22px;color:${i===0?'var(--acd)':'var(--mut)'}">${i+1}</div>${av(p.name,36,12)}<div class="sp" style="font-weight:${p.me?700:600};font-size:14.5px">${esc(p.name)}${p.me?' <span class="xs" style="color:var(--acd)">· Siz</span>':''}</div><div style="font-size:13px;font-weight:700">${p.done}/${p.total} <span class="xs mut" style="font-weight:500">· ${p.percent}%</span></div></div>`).join('');
+  return `<h1 class="h1">Jamoa</h1><div class="sub">${uzMonth(r.month)} reytingi · har kuni yangilanadi</div>
+    <div class="g2" style="margin-top:14px">${champ(tc,'VAQT CHEMPIONI','clock','linear-gradient(150deg,#3D3113,#17130A)','rgba(227,193,122,.12)','#E3C17A','rgba(255,227,163,.6)', tc?`${tc.on_time}/${tc.present} kun o'z vaqtida`:'')}${champ(gc,"O'SISH CHEMPIONI",'grow','linear-gradient(150deg,#14503A,#0A2219)','rgba(79,203,143,.12)','#6FDCA6','rgba(184,245,217,.5)', gc?`Bu oy ${gc.month_done} ta dars ko'rdi`:'')}</div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;padding:14px 16px"><div class="sp"><div class="xs mut">Hozir ishda</div><div class="hd" style="font-size:20px">${r.working.length} <span style="color:var(--mut2);font-size:15px">/ ${r.total}</span></div></div>
+      <div style="display:flex">${r.working.slice(0,4).map((w, i) => `<div style="margin-left:${i?-8:0}px;border:2px solid #0B261C;border-radius:50%">${av(w.name,32,11)}</div>`).join('')}${r.working.length>4?`<div class="av" style="width:32px;height:32px;background:var(--tile);color:var(--mut);font-size:11px;border:2px solid #0B261C;margin-left:-8px">+${r.working.length-4}</div>`:''}</div></div>
+    <div class="seg" style="margin-top:16px"><button class="${tab==='time'?'on':''}" onclick="${who}.teamTab='time';${who}.team()">O'z vaqtida kelish</button><button class="${tab==='grow'?'on':''}" onclick="${who}.teamTab='grow';${who}.team()">O'sish</button></div>
+    <div class="list">${list || '<div class="empty">Hali ma\'lumot yo\'q</div>'}</div>`;
+}
 
-    <div id="toast" class="toast" hidden></div>
-  </div>
+/* ═══════════════ ADMIN ═══════════════ */
+const A = {
+  tab: 'home', month: null, empList: [], pending: 0,
+  show(tab){
+    clearInterval(K.clk); E.stop(); closeSheet(); this.tab = tab; window.scrollTo(0, 0);
+    navBar([['home','Asosiy','home',this.pending||''],['emps','Xodimlar','team'],['report','Hisobot','chart'],['lessons','Darslar','video'],['manage','Boshqaruv','sliders']], tab, k => this.show(k));
+    loading();
+    this[tab]().catch(e => failed(e, `A.show('${tab}')`));
+  },
 
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+  /* ── Asosiy ── */
+  async home(){
+    const r = await api('/api/admin/today'); this.today = r; remember(r.rows); this.pending = r.pending.length;
+    navBar([['home','Asosiy','home',this.pending||''],['emps','Xodimlar','team'],['report','Hisobot','chart'],['lessons','Darslar','video'],['manage','Boshqaruv','sliders']], 'home', k => this.show(k));
+    const c = {present:0, late:0, absent:0, leave:0}; r.rows.forEach(x => { if (x.status==='present') { c.present++; if (x.late) c.late++; } if (x.status==='absent') c.absent++; if (x.status==='leave') c.leave++; });
+    const steps = [[r.kiosk_set,'Ishxona akkauntini ulang',"Boshqaruv → Ishxona akkaunti","A.show('manage')"],[r.emp_count>0,"Xodimlarni qo'shing","Xodimlar → Qo'shish","A.show('emps');setTimeout(()=>A.addForm(),300)"],[r.any_event,"Ishxona telefonida sinab ko'ring","Xodim ismini tanlab «Keldim» bosadi","K.home()"],[r.lesson_count>0,'Birinchi darsni yuklang',"Darslar → Yangi video","A.show('lessons')"]];
+    const setup = steps.filter(s => s[0]).length < steps.length;
+    remember(r.pending.map(p => ({id: p.employee_id, name: p.name})));
+    const st = x => x.status==='holiday' ? ['Bayram','dk'] : x.status==='present' ? (x.times.out ? ['Ketdi','mu'] : x.late ? ['Kechikdi','wr'] : x.times.lunch_out && !x.times.lunch_in ? ['Abedda','wr'] : ['Ishda','ok']) : x.status==='absent' ? ['Kelmadi','bd'] : x.status==='leave' ? ["Ta'til",'in'] : x.status==='dayoff' ? ['Dam olish','mu'] : ['Kutilmoqda','mu'];
+    const line = x => { if (x.status!=='present') return x.status==='waiting'?'Hali kelmadi':x.status==='absent'?'Belgilanmagan · 1 kunlik ayiriladi':''; const t=x.times, p=[`Keldi ${t.in}`]; if (x.late) p.push(`${x.late} daq kech`); if (x.lunch_late) p.push(`abeddan ${x.lunch_late} daq kech`); if (t.out) p.push(`ketdi ${t.out}`); if (x.other) p.push(`${x.other} daq erta`); if (x.fine) p.push(`−${money(x.fine)}`); return p.join(' · '); };
+    $app.innerHTML = `${brand(`<span class="pill dk" style="color:var(--neon)">ADMIN</span><div class="sp"></div><div class="sm mut">${uzDate(r.date)}</div>`)}
+      <div class="pg" style="padding-top:16px"><div class="row" style="display:flex;align-items:center"><div class="sp"><div class="hd" style="font-size:23px">Bugun · ${r.now}</div><div class="sub">${r.dayoff?'Bugun dam olish kuni':r.special&&r.special.kind==='holiday'?'Bugun bayram: '+esc(r.special.title||''):r.special&&r.special.kind==='short'?`Qisqa kun — ish ${r.special.work_end} da tugaydi`:'Jamoaning bugungi holati'}</div></div><button class="btn gh s" aria-label="Yangilash" onclick="A.show('home')">↻</button></div>
+      ${setup ? `<div class="card"><div class="hd" style="font-size:16px">Boshlash</div><div class="sub">Ilmoq'ni ishga tushirish uchun 4 qadam</div>${steps.map((s,i) => `<div class="li tap" onclick="${s[3]}"><div class="chk" style="background:${s[0]?'var(--ac)':'var(--tile)'};color:${s[0]?'#06170F':'var(--mut)'}">${s[0]?ic('check',14,3):i+1}</div><div class="sp"><div style="font-weight:600;font-size:14px;${s[0]?'text-decoration:line-through;color:var(--mut)':''}">${s[1]}</div><div class="xs mut">${s[2]}</div></div>${s[0]?'':`<span style="color:var(--mut2)">${ic('chev',18)}</span>`}</div>`).join('')}</div>` : ''}
+      <div class="g4" style="margin-top:14px"><div class="stat"><b style="color:var(--acd)">${c.present}</b><span class="xs mut">Keldi</span></div><div class="stat"><b style="color:var(--warn)">${c.late}</b><span class="xs mut">Kechikdi</span></div><div class="stat"><b style="color:var(--bad)">${c.absent}</b><span class="xs mut">Kelmadi</span></div><div class="stat"><b style="color:var(--info)">${c.leave}</b><span class="xs mut">Ta'til</span></div></div>
+      ${r.pending.slice(0,3).map(p => `<div class="card" style="background:rgba(227,193,122,.08);border:1px solid rgba(227,193,122,.3)"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gold)">${ic('msg',18)} ${p.kind==='message'?'Rahbarga xabar':p.kind==='fix'?"Tuzatish so'rovi":"Ruxsat so'rovi"}</div>
+        <div style="font-size:14.5px;font-weight:600;margin-top:8px">${esc(p.name)}${p.kind==='leave'?` — ${ddmm(p.date_from)}${p.date_to!==p.date_from?' – '+ddmm(p.date_to):''}`:p.kind==='fix'?` — ${ddmm(p.date_from)}`:''}</div><div class="sm mut" style="margin-top:2px">«${esc(p.reason)}»</div>
+        <div class="g2" style="margin-top:10px">${p.kind==='fix'?`<button class="btn s" onclick="A.fixOpen(${p.id},${p.employee_id},'${p.date_from}')">Kunni ochish</button><button class="btn gh s" onclick="A.decide(${p.id},'seen')">Ko'rildi</button>`:p.kind==='leave'?`<button class="btn acc s" onclick="A.decide(${p.id},'approved')">Tasdiqlash</button><button class="btn dg s" onclick="A.decide(${p.id},'rejected')">Rad etish</button>`:`<button class="btn s" onclick="A.decide(${p.id},'seen')">Ko'rildi</button><button class="btn gh s" onclick="A.replyForm(${p.id},'message')">Javob yozish</button>`}</div></div>`).join('')}
+      ${r.pending.length>3?`<button class="btn gh full" style="margin-top:10px" onclick="A.requests()">Barcha so'rovlar (${r.pending.length})</button>`:''}
+      <div style="display:flex;align-items:center;padding:18px 4px 0"><div class="hd sp" style="font-size:16px">Xodimlar holati</div><div class="xs mut">Bosib tuzatish mumkin</div></div>
+      <div class="list">${r.rows.map(x => { const s = st(x); return `<div class="li tap" onclick="A.dayEditor(${x.id},'${r.date}')">${av(x.name,34,12)}<div class="sp" style="min-width:0"><div style="font-weight:600;font-size:14px">${esc(x.name)}</div><div class="xs" style="color:${x.late||x.other||x.status==='absent'?'var(--warn)':'var(--mut)'}">${esc(line(x))}</div>${x.note?`<div class="xs mut">💬 ${esc(x.note)}</div>`:''}</div><span class="pill ${s[1]}">${s[0]}</span></div>`; }).join('') || '<div class="empty">Xodim qo\'shilmagan</div>'}</div>
+      <button class="btn gh full" style="margin-top:12px" onclick="K.home()">${ic('user',18)} Xodim ilovasini sinab ko'rish</button></div>`;
+  },
+  async decide(id, status, reply){
+    try { const r = await api('/api/admin/leaves/' + id, {status, reply}); hap('success'); toast(r.message); closeSheet(); this.tab === 'manage' ? this.requests() : this.show(this.tab); } catch (e) { toast(e.message); }
+  },
+  fixOpen(reqId, empId, day){ this._fixReq = reqId; this.dayEditor(empId, day); },
+  replyForm(id, kind){
+    sheet(`<div class="hd" style="font-size:18px">Javob yozish</div><div class="sub">Javob xodimning Profil bo'limida ko'rinadi</div><label class="fld"><span>Javob</span><textarea class="inp" id="rpT" rows="3"></textarea></label><button class="btn full" style="margin-top:12px" onclick="A.decide(${id},'${kind === "leave" ? "reply" : "seen"}',document.getElementById('rpT').value)">Yuborish</button>`);
+  },
+
+  /* ── Kunni tuzatish ── */
+  async dayEditor(empId, day){
+    const name = NAMES[empId] || '';
+    let r; try { r = await api(`/api/admin/day?emp_id=${empId}&day=${day}`); } catch (e) { toast(e.message); return; }
+    const ev = r.events, res = r.result, f = k => ev[k] ? ev[k].time : '';
+    const info = res.status === 'present' ? [res.late&&`Kechikish ${res.late} daq`, res.lunch_late&&`Abeddan kech ${res.lunch_late} daq`, res.other&&`Erta ketish ${res.other} daq`, res.forgot_out&&'Ketdim bosilmagan → yarim kun'].filter(Boolean).join(' · ') || "Qoidabuzarlik yo'q" : ({absent:'Kelmagan → 1 kunlik ayiriladi', holiday:'Bayram kuni', leave:"Ta'til/ruxsat", dayoff:'Dam olish kuni', waiting:'Hali kelmagan', future:'Kelajak sana'})[res.status] || '';
+    sheet(`<div style="display:flex;align-items:center;gap:12px">${av(name,44,15)}<div class="sp"><div class="hd" style="font-size:18px">${esc(name)}</div><div class="sub">Keldi-ketdi vaqtini tuzatish</div></div></div>
+      <label class="fld"><span>Sana</span><input class="inp" type="date" id="dyD" value="${day}" onchange="A.dayEditor(${empId},this.value)"></label>
+      <div class="g2">${['in','lunch_out','lunch_in','out'].map(k => `<label class="fld"><span>${KL[k]}</span><input class="inp" type="time" id="dy_${k}" value="${f(k)}"></label>`).join('')}</div>
+      ${ev.out && ev.out.note ? `<div class="note">${ic('msg',16)}<span>Erta ketish sababi: ${esc(ev.out.note)}</span></div>` : ''}
+      <div class="tile" style="margin-top:12px"><span class="xs mut">Hozirgi hisob</span><div style="font-size:13.5px;font-weight:600;margin-top:2px">${esc(info)}</div></div>
+      <div class="xs mut" style="margin-top:8px">Maydonni bo'shatsangiz — o'sha belgi o'chiriladi.</div>
+      <button class="btn full" style="margin-top:14px" onclick="A.saveDay(${empId})">Saqlash</button>`);
+    this._day = {ev};
+  },
+  async saveDay(empId){
+    const day = document.getElementById('dyD').value, ev = this._day.ev;
+    try {
+      for (const k of ['in','lunch_out','lunch_in','out']) { const v = document.getElementById('dy_'+k).value; if (v !== (ev[k] ? ev[k].time : '')) await api('/api/admin/event', {employee_id: empId, day, kind: k, time: v}); }
+      if (this._fixReq) { await api('/api/admin/leaves/' + this._fixReq, {status: 'seen', reply: 'Tuzatildi'}).catch(() => {}); this._fixReq = null; }
+      hap('success'); toast('✅ Saqlandi'); closeSheet(); this.show(this.tab);
+    } catch (e) { toast(e.message); }
+  },
+
+  /* ── Xodimlar ── */
+  async emps(){
+    const r = await api('/api/admin/employees'); this.empList = r.employees; remember(r.employees); this.empMonth = r.month;
+    const act = r.employees.filter(e => e.active);
+    $app.innerHTML = `<div class="pg"><div style="display:flex;align-items:flex-end;gap:10px"><div class="sp"><h1 class="h1">Xodimlar</h1><div class="sub">${act.length} ta faol · login va parol avtomatik</div></div><button class="btn s" onclick="A.addForm()">${ic('plus',18,2.4)} Qo'shish</button></div>
+      ${r.employees.length > 6 ? `<div style="position:relative;margin-top:14px"><span style="position:absolute;left:14px;top:14px;color:var(--mut2)">${ic('search',18)}</span><input class="inp" style="padding-left:42px" placeholder="Ism bo'yicha qidirish" oninput="A.filterEmps(this.value)"></div>` : ''}
+      <div class="list">${r.employees.map(e => `<div class="li tap" data-n="${esc(e.name.toLowerCase())}" onclick="A.empSheet(${e.id})" style="${e.active?'':'opacity:.5'}">${av(e.name)}<div class="sp"><div style="font-weight:600;font-size:14.5px">${esc(e.name)}</div><div class="xs mut">${esc(e.position||'Xodim')} · ${money(e.salary_now)} so'm${e.active?'':' · nofaol'}</div></div>${e.exempt?'<span class="pill dk">Davomatsiz</span>':''}<span style="color:var(--mut2)">${ic('chev',18)}</span></div>`).join('') || `<div class="empty">Hali xodim yo'q.<br>«Qo'shish» tugmasini bosing.</div>`}</div></div>`;
+  },
+  filterEmps(v){ v = v.toLowerCase(); document.querySelectorAll('.li[data-n]').forEach(el => el.style.display = el.dataset.n.includes(v) ? '' : 'none'); },
+  addForm(){
+    this._ex = 0;
+    sheet(`<div class="hd" style="font-size:19px">Yangi xodim</div><div class="sub">Login va parol avtomatik yaratiladi</div>
+      <div class="seg" style="margin-top:12px"><button id="nfT0" class="on" onclick="A._ex=0;nfT0.classList.add('on');nfT1.classList.remove('on')">Keldi-ketdi qiladi</button><button id="nfT1" onclick="A._ex=1;nfT1.classList.add('on');nfT0.classList.remove('on')">Faqat ro'yxatda</button></div>
+      <div class="xs mut" style="margin-top:6px">«Faqat ro'yxatda» — keldi-ketdi bosmaydi, oyligidan hech narsa ayirilmaydi, hisobotda to'liq oylik bilan turadi</div>
+      <label class="fld"><span>Ism familiya</span><input class="inp" id="nfN" placeholder="Ali Valiyev" autocomplete="off"></label>
+      <label class="fld"><span>Lavozim</span><input class="inp" id="nfP" placeholder="Sotuvchi" list="posList" autocomplete="off"><datalist id="posList"><option value="Sotuvchi"><option value="Kassir"><option value="Menejer"><option value="Omborchi"></datalist></label>
+      <label class="fld"><span>Oylik (so'm)</span><input class="inp" id="nfS" type="number" inputmode="numeric" placeholder="3900000"></label>
+      <label class="fld"><span>Ish boshlagan sana</span><input class="inp" id="nfD" type="date" value="${isoToday()}"></label>
+      <button class="btn acc full" style="margin-top:16px" onclick="A.add()">Qo'shish</button>`);
+    setTimeout(() => document.getElementById('nfN')?.focus(), 250);
+  },
+  async add(){
+    try {
+      const r = await api('/api/admin/employees', {name: nfN.value, position: nfP.value, salary: +nfS.value || 0, start_date: nfD.value, exempt: this._ex});
+      hap('success');
+      if (r.exempt) { sheet(`<div class="center"><div class="done" style="margin:0 auto;width:72px;height:72px;background:var(--acl);color:var(--acd)">${ic('check',36,2.6)}</div><div class="hd" style="font-size:22px;margin-top:10px">${esc(r.name)} ro'yxatga qo'shildi</div><div class="sub">Keldi-ketdi qilmaydi · oyligi to'liq hisoblanadi</div><button class="btn full" style="margin-top:16px" onclick="closeSheet();A.show('emps')">Tayyor</button></div>`); return; }
+      sheet(`<div class="center"><div class="done" style="margin:0 auto;width:72px;height:72px;background:var(--acl);color:var(--acd)">${ic('check',36,2.6)}</div><div class="hd" style="font-size:19px;margin-top:10px">${esc(r.name)} qo'shildi</div><div class="sub">Shu ma'lumotni xodimga bering</div></div>
+        <div class="g2" style="margin-top:14px"><div class="tile"><span class="xs mut">Login</span><b style="font-size:16px">${esc(r.login)}</b></div><div class="tile"><span class="xs mut">Parol</span><b class="mono" style="font-size:22px">${esc(r.pin)}</b></div></div>
+        <div class="xs mut center" style="margin-top:10px">Xodim ishxona telefonida ismini tanlab, shu parolni kiritadi</div>
+        <div class="g2" style="margin-top:14px"><button class="btn gh" onclick="A.copy('Ilmoq\\nLogin: ${esc(r.login)}\\nParol: ${esc(r.pin)}')">${ic('copy',18)} Nusxalash</button><button class="btn" onclick="closeSheet();A.show('emps')">Tayyor</button></div>`);
+    } catch (e) { toast(e.message); }
+  },
+  copy(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Nusxalandi'), () => toast(t, 5000)); },
+  empSheet(id){
+    const e = this.empList.find(x => x.id === id);
+    const item = (label, fn, color) => `<button class="li tap" style="width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:14.5px;font-weight:600;padding:13px 4px;color:${color||'var(--ink)'}" onclick="${fn}">${label}<span class="sp"></span><span style="color:var(--mut2)">${ic('chev',16)}</span></button>`;
+    sheet(`<div style="display:flex;align-items:center;gap:12px">${av(e.name,48,16)}<div class="sp"><div class="hd" style="font-size:18px">${esc(e.name)}</div><div class="sub">${esc(e.position||'Xodim')} · ${money(e.salary_now)} so'm</div></div></div>
+      ${e.exempt ? `<div class="note">${ic('alert',16)}<span>Davomatsiz xodim: keldi-ketdi qilmaydi, oyligidan hech narsa ayirilmaydi.</span></div>` : `<div class="g2" style="margin-top:12px"><div class="tile"><span class="xs mut">Login</span><b style="font-size:14px">${esc(e.login)}</b></div><div class="tile" style="cursor:pointer" onclick="this.querySelector('b').textContent='${esc(e.pin)}'"><span class="xs mut">Parol (bosing)</span><b class="mono" style="font-size:14px">• • • •</b></div></div>`}
+      <div style="margin-top:8px">
+      ${item("Oylikni o'zgartirish", `A.salaryForm(${id})`)}
+      ${e.exempt ? '' : item('Keldi-ketdi vaqtini tuzatish', `A.dayEditor(${id},'${isoToday()}')`)}
+      ${e.exempt ? '' : item("Ta'til / ruxsat berish", `A.leaveForm(${id})`)}
+      ${item('Jarima ballari', `A.pointsSheet(${id})`)}
+      ${item('Ism va lavozimni tahrirlash', `A.editForm(${id})`)}
+      ${e.exempt ? '' : item('Yangi parol berish', `A.resetPin(${id})`)}
+      ${item(e.exempt ? 'Keldi-ketdi qiladigan qilish' : "Davomatsiz qilish (faqat ro'yxatda)", `A.setExempt(${id},${e.exempt?0:1})`)}
+      ${e.active ? item("Ishdan bo'shatish (ma'lumot saqlanadi)", `A.toggle(${id},0)`, 'var(--bad)') : item('Qayta faollashtirish', `A.toggle(${id},1)`, 'var(--acd)')}</div>`);
+  },
+  async setExempt(id, v){ try { await api('/api/admin/employees/'+id, {exempt: !!v}); closeSheet(); toast(v ? "Davomatsiz qilindi" : 'Keldi-ketdi yoqildi'); this.show('emps'); } catch (e) { toast(e.message); } },
+  async pointsSheet(empId, add = 1){
+    let P; try { P = await api(`/api/admin/points?emp_id=${empId}&month=${this.month || curMonth()}`); } catch (e) { toast(e.message); return; }
+    this._pAdd = add; const name = NAMES[empId] || '';
+    sheet(`<div style="display:flex;align-items:center;gap:12px">${av(name,44,15)}<div class="sp"><div class="hd" style="font-size:20px">${esc(name)}</div><div class="sub">Jarima ballari · ${uzMonth(P.month)}</div></div><button class="btn gh s" style="width:40px;padding:0" aria-label="Yopish" onclick="closeSheet()">${ic('x',18)}</button></div>
+      <div class="card" style="margin-top:12px"><div style="font-weight:600;font-size:14px">Ball qo'shish yoki olib tashlash</div>
+        <div class="seg" style="margin-top:10px">${[1,2,3,-1].map(v => `<button class="${v===add?'on':''}" onclick="A.pointsSheet(${empId},${v})">${v>0?'+'+v:'−1 (olib tashlash)'}</button>`).join('')}</div>
+        <label class="fld"><span>Sabab</span><input class="inp" id="ptR" placeholder="${add>0?'Masalan: mijozga qo\'pol muomala':'Masalan: xato qo\'shilgan edi'}"></label>
+        <label class="fld"><span>Sana</span><input class="inp" type="date" id="ptD" value="${isoToday()}"></label>
+        <button class="btn ${add>0?'':'acc'} full" style="margin-top:12px" onclick="A.addPoint(${empId})">${add>0?'+'+add+' ball qo\'shish':'1 ball olib tashlash'}</button></div>
+      ${pointsCard(P, true, empId)}`);
+  },
+  async addPoint(empId){
+    try { const r = await api('/api/admin/points', {employee_id: empId, points: this._pAdd, reason: ptR.value, day: ptD.value}); hap('success'); toast(`✅ Saqlandi · bu oy jami ${r.total} ball`); this.pointsSheet(empId, this._pAdd); } catch (e) { toast(e.message); }
+  },
+  delPoint(id, empId){ confirmSheet("Bu ball o'chirilsinmi?", "O'chirish", async () => { try { await api('/api/admin/points', {delete: id}); this.pointsSheet(empId); } catch (e) { toast(e.message); } }, true); },
+  salaryForm(id){
+    const e = this.empList.find(x => x.id === id);
+    sheet(`<div class="hd" style="font-size:18px">${esc(e.name)} — oylik</div><div class="sub">Tanlangan oydan boshlab amal qiladi, keyingi oylarda ham shu summa qoladi</div>
+      <label class="fld"><span>Qaysi oydan</span><input class="inp" type="month" id="sfM" value="${curMonth()}"></label>
+      <label class="fld"><span>Oylik (so'm)</span><input class="inp" type="number" inputmode="numeric" id="sfA" value="${e.salary_now}" oninput="document.getElementById('sfH').textContent=A.salHint(this.value)"></label>
+      <div class="xs mut" id="sfH" style="margin-top:6px">${this.salHint(e.salary_now)}</div>
+      <button class="btn full" style="margin-top:14px" onclick="A.saveSalary(${id})">Saqlash</button>`);
+  },
+  salHint(v){ v = +v || 0; const d = v / 26; return `1 kun = ${money(d)} · 1 soat = ${money(d/8)} · 1 daqiqa = ${(d/480).toFixed(1).replace('.',',')} so'm`; },
+  async saveSalary(id){ try { await api('/api/admin/employees/'+id, {month: sfM.value, salary: +sfA.value || 0}); closeSheet(); toast('✅ Saqlandi'); this.show('emps'); } catch (e) { toast(e.message); } },
+  editForm(id){
+    const e = this.empList.find(x => x.id === id);
+    sheet(`<div class="hd" style="font-size:18px">Tahrirlash</div><label class="fld"><span>Ism familiya</span><input class="inp" id="efN" value="${esc(e.name)}"></label><label class="fld"><span>Lavozim</span><input class="inp" id="efP" value="${esc(e.position||'')}"></label><button class="btn full" style="margin-top:14px" onclick="A.saveEdit(${id})">Saqlash</button>`);
+  },
+  async saveEdit(id){ try { await api('/api/admin/employees/'+id, {name: efN.value, position: efP.value}); closeSheet(); this.show('emps'); } catch (e) { toast(e.message); } },
+  resetPin(id){
+    confirmSheet('Yangi parol yaratilsinmi?', 'Yaratish', async () => {
+      try { const r = await api('/api/admin/employees/'+id, {reset_pin: true}); sheet(`<div class="center"><div class="sub">Yangi parol</div><div class="mono" style="font-size:40px;margin:8px 0">${r.pin}</div><button class="btn full" onclick="closeSheet();A.show('emps')">Tayyor</button></div>`); } catch (e) { toast(e.message); }
+    });
+  },
+  toggle(id, a){
+    const go = async () => { try { await api('/api/admin/employees/'+id, {active: !!a}); closeSheet(); toast(a?'Faollashtirildi':"Bo'shatildi"); this.show('emps'); } catch (e) { toast(e.message); } };
+    a ? go() : confirmSheet("Xodim ishdan bo'shatilsinmi? Tarixi saqlanib qoladi.", "Bo'shatish", go, true);
+  },
+  leaveForm(id){
+    const e = this.empList.find(x => x.id === id), t = isoToday();
+    sheet(`<div class="hd" style="font-size:18px">${esc(e.name)} — ta'til / ruxsat</div><div class="sub">Bu kunlar uchun maosh ayirilmaydi</div>
+      <div class="g2"><label class="fld"><span>Qaysi kundan</span><input class="inp" type="date" id="lfA" value="${t}"></label><label class="fld"><span>Qaysi kungacha</span><input class="inp" type="date" id="lfB" value="${t}"></label></div>
+      <label class="fld"><span>Izoh</span><input class="inp" id="lfR" placeholder="Sababi"></label><button class="btn full" style="margin-top:14px" onclick="A.addLeave(${id})">Saqlash</button>`);
+  },
+  async addLeave(id){ try { await api('/api/admin/leaves', {employee_id: id, date_from: lfA.value, date_to: lfB.value, reason: lfR.value}); closeSheet(); toast('✅ Saqlandi'); } catch (e) { toast(e.message); } },
+
+  /* ── Hisobot ── */
+  async report(){
+    this.month = this.month || curMonth();
+    const r = await api('/api/admin/report?month=' + this.month); this.rep = r; remember(r.rows);
+    let tS = 0, tD = 0, tF = 0; r.rows.forEach(x => { tS += x.salary; tD += x.deduction; tF += x.final; });
+    const why = x => { if (x.exempt) return "Davomatsiz · to'liq oylik"; const p = []; if (x.absent) p.push(`Kelmadi ${x.absent} kun`); if (x.forgot_out) p.push(`Ketdim bosilmagan ${x.forgot_out}`); if (x.minutes) p.push(`${x.minutes} daq`); if (x.points) p.push(`⚠️ ${x.points} ball`); return p.join(' · ') || 'Hammasi joyida'; };
+    $app.innerHTML = `<div class="pg"><h1 class="h1">Oylik hisobot</h1><div class="sub">1 kun = oylik ÷ ${r.divisor} · 1 daqiqa = kun ÷ ${r.day_hours} ÷ 60</div>
+      <div class="card" style="display:flex;align-items:center;padding:6px"><button class="btn gh s" style="width:40px;padding:0;border:0;background:var(--tile)" aria-label="Oldingi oy" onclick="A.shiftMonth(-1)">${ic('chevl',18,2.2)}</button><div class="sp center" style="font-weight:700">${uzMonth(this.month)}${r.archived?' <span class="pill ok">Yopilgan</span>':''}</div><button class="btn gh s" style="width:40px;padding:0;border:0;background:var(--tile)" aria-label="Keyingi oy" onclick="A.shiftMonth(1)">${ic('chev',18,2.2)}</button></div>
+      <div class="card dark"><div class="xs mut">Jami qo'lga beriladi</div><div class="hd" style="font-size:28px">${money(tF)} <span style="font-size:15px;color:var(--mut)">so'm</span></div><div style="display:flex;gap:18px;margin-top:8px;font-size:12.5px"><div><span class="mut">Oyliklar</span> <b>${money(tS)}</b></div><div><span class="mut">Ayirildi</span> <b style="color:#FF8A80">${tD?'−'+money(tD):'0'}</b></div></div></div>
+      <div class="list">${r.rows.map(x => `<div class="li tap" onclick="A.detail(${x.id})"><div class="sp"><div style="font-weight:600;font-size:14.5px">${esc(x.name)}</div><div class="xs mut">${why(x)}</div></div><div class="r"><div class="hd" style="font-size:14.5px">${money(x.final)}</div><div class="xs" style="color:${x.deduction?'var(--bad)':'var(--mut)'}">${x.deduction?'−'+money(x.deduction):'0'}</div></div></div>`).join('') || '<div class="empty">Bu oy uchun ma\'lumot yo\'q</div>'}</div>
+      <div class="g2" style="margin-top:12px"><button class="btn acc" onclick="A.excel()">${ic('dl',18,2.2)} Excel</button><button class="btn gh" onclick="A.archive()">Oyni yopish</button></div>
+      <div class="xs mut center" style="margin-top:8px">Excel fayl botga yuboriladi. «Oyni yopish» — hisobotni arxivga saqlaydi.</div></div>`;
+  },
+  shiftMonth(d){ const [y, m] = this.month.split('-').map(Number); const t = new Date(y, m - 1 + d, 1); this.month = `${t.getFullYear()}-${pad2(t.getMonth()+1)}`; this.show('report'); },
+  async excel(){ try { toast('Tayyorlanmoqda...'); await api('/api/admin/excel', {month: this.month}, {timeout: 60000}); toast('✅ Excel botga yuborildi'); } catch (e) { toast(e.message); } },
+  archive(){ confirmSheet(`${uzMonth(this.month)} hisoboti arxivga saqlansinmi?`, 'Saqlash', async () => { try { await api('/api/admin/archive', {month: this.month}); toast('✅ Arxivlandi'); this.show('report'); } catch (e) { toast(e.message); } }); },
+  async detail(id){
+    let r; try { r = await api(`/api/admin/report?month=${this.month}&emp_id=${id}`); } catch (e) { toast(e.message); return; }
+    const x = r.rows[0], ln = (l, v, sub) => `<div class="li"><div class="sp" style="font-size:14px">${l}${sub?` <span class="xs mut">· ${sub}</span>`:''}</div><b style="color:${v?'var(--bad)':'var(--mut)'}">${v?'−'+money(v):'0'}</b></div>`;
+    const S = {absent:['Kelmadi','bd'], holiday:['Bayram','dk'], leave:["Ta'til",'in'], dayoff:['Dam olish','mu'], waiting:['Kutilmoqda','mu']};
+    sheet(`<div style="display:flex;align-items:center;gap:12px">${av(x.name,44,15)}<div class="sp"><div class="hd" style="font-size:18px">${esc(x.name)}</div><div class="sub">${uzMonth(this.month)} · 1 kun ${money(x.daily)} · 1 daq ${String(x.per_min).replace('.',',')}</div></div><button class="btn gh s" style="width:40px;padding:0" aria-label="Yopish" onclick="closeSheet()">${ic('x',18)}</button></div>
+      <div class="card dark" style="padding:14px"><div class="xs mut">Qo'lga</div><div class="hd" style="font-size:24px">${money(x.final)} <span style="font-size:13px;color:var(--mut)">/ ${money(x.salary)}</span></div></div>
+      <div class="list" style="background:rgba(0,0,0,.15)">${ln('Kechikish', x.ded_late, x.late?`${x.late} daq`:'')}${ln('Abeddan kech', x.ded_lunch, x.lunch_late?`${x.lunch_late} daq`:'')}${ln('Erta ketish', x.ded_early, x.other?`${x.other} daq`:'')}${ln('Ketdim bosilmagan', x.ded_forgot, x.forgot_out?`${x.forgot_out} × yarim kun`:'')}${ln('Kelmagan', x.ded_absent, x.absent?`${x.absent} kun`:'')}</div>
+      <button class="btn gh full" style="margin-top:10px;justify-content:space-between" onclick="A.pointsSheet(${x.id})"><span>Jarima ballari</span><b style="color:${x.points?'var(--warn)':'var(--mut)'}">${x.points} ball ›</b></button>
+      <div class="sec">Kunlar · bosib tuzating</div>
+      <table class="dt"><tr><th>Sana</th><th>Keldi</th><th>Abed</th><th>Ketdi</th><th class="r">Daq</th></tr>
+      ${x.days.map(d => { const t = d.times, m = d.late + d.lunch_late + d.other, dt = new Date(d.date + 'T00:00'), s = S[d.status];
+        return `<tr onclick="A.dayEditor(${x.id},'${d.date}')"><td>${d.date.slice(8)} <span class="xs mut">${WDS[(dt.getDay()+6)%7]}</span></td>${d.status==='present'?`<td style="color:${d.late?'var(--bad)':''}">${t.in||'—'}</td><td class="xs">${t.lunch_out||'—'}–${t.lunch_in||'—'}</td><td>${t.out||(d.forgot_out?'<span class="pill bd">yo\'q</span>':'—')}${d.note?' 💬':''}</td><td class="r" style="color:${m?'var(--bad)':''}">${m||''}</td>`:`<td colspan="4"><span class="pill ${s?s[1]:'mu'}">${s?s[0]:''}</span></td>`}</tr>`; }).join('')}</table>`);
+  },
+
+  /* ── Darslar ── */
+  async lessons(){
+    const r = await api('/api/admin/lessons'); this.les = r.lessons;
+    const gb = b => (b / 1e9).toFixed(1).replace('.', ',');
+    const used = r.disk.used, cap = Math.min(r.disk.total, 5e9), pct = Math.min(100, used / cap * 100);
+    $app.innerHTML = `<div class="pg"><h1 class="h1">Darslar</h1><div class="sub">Videoni yuklang — kim ko'rganini kuzating</div>
+      <button class="drop" onclick="A.uploadForm()"><span style="color:var(--ac)">${ic('up',26)}</span><span style="font-weight:700;font-size:14.5px">Yangi video yuklash</span><span class="xs mut">mp4 · nomi, bo'limi va tavsifi bilan</span></button>
+      <div style="margin-top:10px" class="xs mut">Xotira: ${gb(used)} GB ishlatilgan${r.disk.free?` · ${gb(r.disk.free)} GB bo'sh`:''}</div><div class="bar" style="margin-top:4px"><i style="width:${pct}%;background:${pct>85?'var(--bad)':'linear-gradient(90deg,#C99A4B,#F2D592)'}"></i></div>
+      <div class="hd" style="font-size:16px;padding:18px 4px 0">Yuklangan darslar · ${r.lessons.length}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${r.lessons.map(l => `<div class="card" style="margin:0;padding:12px 14px;cursor:pointer;${l.active?'':'opacity:.55'}" onclick="A.lessonSheet(${l.id})">
+        <div style="display:flex;gap:12px;align-items:center"><div class="lthumb" style="width:52px;height:52px;border-radius:12px;background:var(--acl);color:var(--acd)">${ic('play',20)}</div><div class="sp" style="min-width:0"><div style="font-weight:600;font-size:14.5px">${esc(l.title)}</div><div class="xs mut">${l.category?esc(l.category)+' · ':''}${dur(l.duration)}${l.active?'':' · yashirilgan'}</div></div></div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><span class="pill ok">To'liq ko'rdi ${l.counts.done}</span>${l.counts.skipped?`<span class="pill bd">O'tkazib yubordi ${l.counts.skipped}</span>`:''}${l.counts.progress?`<span class="pill wr">Ko'ryapti ${l.counts.progress}</span>`:''}<span class="pill mu">Ochmadi ${l.counts.new}</span></div></div>`).join('') || '<div class="card empty" style="margin:0">Hali dars yo\'q</div>'}</div></div>`;
+  },
+  uploadForm(){
+    const cats = [...new Set(['Sotuv','Mijoz bilan muloqot','Mahsulot', ...(this.les||[]).map(l => l.category).filter(Boolean)])];
+    sheet(`<div class="hd" style="font-size:19px">Yangi dars</div>
+      <label class="fld"><span>Video fayl</span><input class="inp" style="padding-top:12px" type="file" id="upF" accept="video/mp4,video/*"></label>
+      <label class="fld"><span>Dars nomi</span><input class="inp" id="upT" placeholder="Masalan: Mijoz bilan birinchi 30 soniya"></label>
+      <label class="fld"><span>Bo'lim</span><input class="inp" id="upC" list="catList" placeholder="Sotuv"><datalist id="catList">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+      <label class="fld"><span>Qisqa tavsif (ixtiyoriy)</span><textarea class="inp" id="upD" rows="2"></textarea></label>
+      <div id="upP" style="display:none;margin-top:12px"><div class="bar" style="height:8px"><i id="upB" style="width:0"></i></div><div class="xs mut" id="upL" style="margin-top:6px"></div></div>
+      <button class="btn acc full" id="upGo" style="margin-top:14px" onclick="A.upload()">${ic('up',18)} Yuklash</button>
+      <div class="xs mut center" style="margin-top:8px">Katta videoni yuklashdan oldin siqing (720p yetarli) — tezroq yuklanadi va joy tejaladi</div>`);
+  },
+  upload(){
+    const f = upF.files[0], title = upT.value.trim();
+    if (!f) return toast('Video faylni tanlang'); if (!title) return toast('Dars nomini yozing');
+    const go = duration => {
+      const fd = new FormData(); fd.append('title', title); fd.append('category', upC.value); fd.append('description', upD.value); fd.append('duration', Math.floor(duration || 0)); fd.append('file', f);
+      const xhr = new XMLHttpRequest(); xhr.open('POST', '/api/admin/lessons'); xhr.setRequestHeader('X-Init-Data', tg ? tg.initData : '');
+      upGo.disabled = true; upP.style.display = '';
+      xhr.upload.onprogress = e => { if (e.lengthComputable) { const p = e.loaded / e.total * 100; upB.style.width = p + '%'; upL.textContent = `Yuklanmoqda: ${Math.round(p)}% · ${(e.loaded/1e6).toFixed(0)} / ${(e.total/1e6).toFixed(0)} MB`; } };
+      xhr.onload = () => { if (xhr.status === 200) { hap('success'); closeSheet(); toast('✅ Dars yuklandi'); this.show('lessons'); } else { let m = 'Xatolik ' + xhr.status; try { m = JSON.parse(xhr.responseText).detail || m; } catch (e) {} toast(m); upGo.disabled = false; } };
+      xhr.onerror = () => { toast("Yuklab bo'lmadi — internetni tekshiring"); upGo.disabled = false; };
+      xhr.send(fd);
+    };
+    const v = document.createElement('video'); v.preload = 'metadata'; const u = URL.createObjectURL(f);
+    let done = false; const fin = d => { if (done) return; done = true; URL.revokeObjectURL(u); go(d); };
+    v.onloadedmetadata = () => fin(v.duration); v.onerror = () => fin(0); setTimeout(() => fin(0), 4000); v.src = u;
+  },
+  lessonSheet(id){
+    const l = this.les.find(x => x.id === id);
+    const S = {done:["Ko'rdi",'ok'], skipped:["O'tkazib yubordi",'bd'], progress:["Ko'ryapti",'wr'], new:['Ochmadi','mu']};
+    sheet(`<div class="hd" style="font-size:18px">${esc(l.title)}</div><div class="sub">${l.category?esc(l.category)+' · ':''}${dur(l.duration)} · ${(l.size/1e6).toFixed(0)} MB</div>
+      <video style="width:100%;border-radius:14px;background:#000;margin-top:12px;max-height:220px" controls playsinline preload="none" src="/media/${l.id}?t=${encodeURIComponent(ME.media_token||'')}"></video>
+      <div class="sec">Kim ko'rdi</div><div class="list" style="margin-top:0;background:rgba(0,0,0,.15)">${l.people.map(p => `<div class="li">${av(p.name,32,11)}<div class="sp" style="font-size:14px;font-weight:600">${esc(p.name)}</div><span class="xs mut">${p.percent?p.percent+'%':''}</span><span class="pill ${S[p.status][1]}">${S[p.status][0]}</span></div>`).join('') || '<div class="empty">Xodim yo\'q</div>'}</div>
+      <div class="g2" style="margin-top:14px"><button class="btn gh" onclick="A.lessonActive(${id},${l.active?0:1})">${l.active?'Yashirish':"Ko'rsatish"}</button><button class="btn dg" onclick="A.lessonDelete(${id})">O'chirish</button></div>`);
+  },
+  async lessonActive(id, a){ try { await api('/api/admin/lessons/'+id, {active: !!a}); closeSheet(); this.show('lessons'); } catch (e) { toast(e.message); } },
+  lessonDelete(id){ confirmSheet("Dars va uni ko'rish tarixi o'chirilsinmi?", "O'chirish", async () => { try { await api('/api/admin/lessons/'+id, {delete: true}); toast("O'chirildi"); this.show('lessons'); } catch (e) { toast(e.message); } }, true); },
+
+  /* ── Boshqaruv ── */
+  async manage(){
+    const s = await api('/api/admin/settings'); this.set = s;
+    const wk = (s.weekend.match(/\d/g) || []).map(Number);
+    const f = (k, label, type = 'text', extra = '') => `<label class="fld"><span>${label}</span><input class="inp" id="st_${k}" type="${type}" value="${esc(s[k])}" ${extra}></label>`;
+    $app.innerHTML = `<div class="pg"><h1 class="h1">Boshqaruv</h1><div class="sub">Hamma qoida va sozlama shu yerdan o'zgaradi</div>
+      <button class="btn gh full" style="margin-top:14px;justify-content:space-between" onclick="A.requests()"><span style="display:flex;align-items:center;gap:8px">${ic('msg',18)} So'rovlar tarixi</span>${this.pending?`<span class="pill dk">${this.pending} yangi</span>`:`<span style="color:var(--mut2)">${ic('chev',16)}</span>`}</button>
+      <div class="sec">Ish vaqti</div><div class="card" style="margin-top:0"><div class="g2" style="margin-top:-10px">${f('work_start','Ish boshlanishi','time')}${f('work_end','Ish tugashi','time')}${f('lunch_start','Abed boshlanishi','time')}${f('lunch_end','Abed tugashi','time')}</div>
+        <div class="fld"><span>Dam olish kunlari</span><div class="days">${WDS.map((d,i) => `<label><input type="checkbox" class="wkd" value="${i}" ${wk.includes(i)?'checked':''}><span>${d}</span></label>`).join('')}</div></div>
+        ${f('grace','Kechikishga kechiriladigan daqiqa (0 = kechirilmaydi)','number','inputmode="numeric"')}</div>
+      <div class="sec">Oylik hisoblash</div><div class="card" style="margin-top:0"><div class="g2" style="margin-top:-10px">${f('divisor',"Oydagi ish kunlari (bo'luvchi)",'number')}${f('day_hours','Kunlik ish soati','number')}</div>
+        <div class="tile" style="margin-top:12px;font-size:13px">Misol: 3 900 000 so'm oylikda → 1 kun ${money(3900000/(+s.divisor||26))} · 1 daqiqa ${(3900000/(+s.divisor||26)/((+s.day_hours||8)*60)).toFixed(1).replace('.',',')} so'm</div></div>
+      <div class="sec">Jarima qoidalari</div><div class="list" style="margin-top:0">
+        <div class="li"><div class="sp">Kechikish</div><span class="mut sm">daqiqasiga</span></div><div class="li"><div class="sp">Abeddan kech qaytish</div><span class="mut sm">daqiqasiga</span></div>
+        <div class="li"><div class="sp">Erta ketish <span class="xs mut">· sabab so'raladi</span></div><span class="mut sm">daqiqasiga</span></div><div class="li"><div class="sp">«Ketdim» bosilmasa</div><span class="mut sm">yarim kun</span></div><div class="li"><div class="sp">Kelmasa</div><span class="mut sm">1 kun</span></div></div>
+      <div class="sec">Ishxona akkaunti</div><div class="card" style="margin-top:0">${f('kiosk_ids','Telegram ID (bir nechta bo\'lsa vergul bilan)','text','inputmode="numeric" placeholder="Masalan: 7012345678"')}
+        <div class="xs mut" style="margin-top:8px">Ishxona telefonidagi Telegram'dan botga /start yozing — bot ID ni ko'rsatadi. Shu ID ni bu yerga yozing.</div>
+        <div style="margin-top:8px">${s.kiosk_ids?'<span class="pill ok">Ulangan</span>':'<span class="pill wr">Ulanmagan</span>'}</div></div>
+      <div class="sec">Bayram va qisqa kunlar</div><div class="card" style="margin-top:0">
+        <div class="xs mut">Bayram kuni hech kim «kelmadi» deb hisoblanmaydi. Qisqa kunda ish belgilangan vaqtda tugaydi.</div>
+        <div id="spList" style="margin-top:6px"></div>
+        <button class="btn gh full" style="margin-top:10px" onclick="A.specialForm()">${ic('plus',18,2.4)} Kun qo'shish</button></div>
+      <div class="sec">Xabarnomalar</div><div class="card" style="margin-top:0">
+        <label class="fld" style="margin-top:0"><span>Ish boshlanganda ishxona akkauntiga «Keldimni bosing» xabari</span><select class="inp" id="st_remind_start"><option value="1" ${s.remind_start==='1'?'selected':''}>Yoqilgan</option><option value="0" ${s.remind_start==='0'?'selected':''}>O'chirilgan</option></select></label>${f('remind_before','Ish tugashidan necha daqiqa oldin «Ketdim» eslatmasi (0 = o\'chiq)','number','inputmode="numeric"')}
+        <label class="fld"><span>Har bir keldi-ketdi haqida adminlarga xabar</span><select class="inp" id="st_notify_each"><option value="1" ${s.notify_each==='1'?'selected':''}>Ha, hammasi</option><option value="0" ${s.notify_each==='0'?'selected':''}>Faqat qoidabuzarliklar</option></select></label></div>
+      <div class="sec">Xavfsizlik</div><div class="card" style="margin-top:0"><label class="fld" style="margin-top:0"><span>Bazaning nusxasi har kecha 23:30 da adminlarga</span><select class="inp" id="st_backup_nightly"><option value="1" ${s.backup_nightly==='1'?'selected':''}>Yoqilgan</option><option value="0" ${s.backup_nightly==='0'?'selected':''}>O'chirilgan</option></select></label>
+        <button class="btn gh full" style="margin-top:12px" onclick="A.backup()">${ic('dl',18)} Hozir nusxa olish (botga)</button></div>
+      <button class="btn acc full" style="margin-top:16px;position:sticky;bottom:90px;box-shadow:0 8px 24px rgba(0,0,0,.4)" onclick="A.saveSettings()">Saqlash</button></div>`;
+    this.loadSpecial();
+  },
+  async loadSpecial(){
+    const el = document.getElementById('spList'); if (!el) return;
+    try { const r = await api('/api/admin/special');
+      el.innerHTML = r.days.length ? r.days.map(d => `<div class="li"><div style="width:44px;text-align:center"><div class="hd" style="font-size:22px;line-height:1">${d.day.slice(8)}</div><div class="xs mut">${MO[+d.day.slice(5,7)-1].slice(0,3)}</div></div><div class="sp"><div style="font-weight:600;font-size:14px">${esc(d.title||(d.kind==='holiday'?'Bayram':'Qisqa kun'))}</div><div class="xs mut">${d.kind==='holiday'?'Dam olish · ayirma yo\'q':'Ish '+d.work_end+' gacha'}</div></div><span class="pill ${d.kind==='holiday'?'dk':'wr'}">${d.kind==='holiday'?'Bayram':'Qisqa'}</span><button class="btn gh s" style="width:36px;padding:0" aria-label="O'chirish" onclick="A.delSpecial('${d.day}')">${ic('x',16)}</button></div>`).join('') : '<div class="xs mut" style="padding:8px 0">Hali kun qo\'shilmagan</div>';
+    } catch (e) { el.textContent = e.message; }
+  },
+  specialForm(kind = 'holiday'){
+    sheet(`<div class="hd" style="font-size:22px">Bayram yoki qisqa kun</div>
+      <div class="seg" style="margin-top:12px"><button class="${kind==='holiday'?'on':''}" onclick="A.specialForm('holiday')">Bayram (dam olish)</button><button class="${kind==='short'?'on':''}" onclick="A.specialForm('short')">Qisqa ish kuni</button></div>
+      <label class="fld"><span>Sana</span><input class="inp" type="date" id="spD" value="${isoToday()}"></label>
+      ${kind==='short'?`<label class="fld"><span>Ish tugash vaqti</span><input class="inp" type="time" id="spE" value="15:00"></label>`:''}
+      <label class="fld"><span>Nomi (ixtiyoriy)</span><input class="inp" id="spT" placeholder="${kind==='holiday'?'Masalan: Yangi yil':'Masalan: Yil oxiri'}"></label>
+      <button class="btn full" style="margin-top:14px" onclick="A.saveSpecial('${kind}')">Saqlash</button>`);
+  },
+  async saveSpecial(kind){
+    try { await api('/api/admin/special', {day: spD.value, kind, work_end: kind==='short' ? spE.value : '', title: spT.value}); closeSheet(); hap('success'); toast('✅ Saqlandi'); this.loadSpecial(); } catch (e) { toast(e.message); }
+  },
+  delSpecial(day){ confirmSheet(`${ddmm(day)} o'chirilsinmi?`, "O'chirish", async () => { try { await api('/api/admin/special', {day, delete: true}); this.loadSpecial(); } catch (e) { toast(e.message); } }, true); },
+  async saveSettings(){
+    const b = {}; ['work_start','work_end','lunch_start','lunch_end','grace','divisor','day_hours','kiosk_ids','remind_before','remind_start','notify_each','backup_nightly'].forEach(k => b[k] = document.getElementById('st_'+k).value);
+    b.weekend = [...document.querySelectorAll('.wkd:checked')].map(c => c.value).join(',');
+    try { await api('/api/admin/settings', b); hap('success'); toast('✅ Saqlandi'); this.show('manage'); } catch (e) { toast(e.message); }
+  },
+  async backup(){ try { toast('Tayyorlanmoqda...'); await api('/api/admin/backup', {}, {timeout: 60000}); toast('✅ Nusxa botga yuborildi'); } catch (e) { toast(e.message); } },
+  async requests(){
+    this.tab = 'manage'; loading();
+    let r; try { r = await api('/api/admin/leaves'); } catch (e) { failed(e, 'A.requests()'); return; }
+    const S = {pending:['Kutilmoqda','wr'], approved:['Tasdiqlandi','ok'], rejected:['Rad etildi','bd'], seen:["Ko'rildi",'in']};
+    remember(r.leaves.map(l => ({id: l.employee_id, name: l.name})));
+    $app.innerHTML = `<div class="pg"><button class="btn gh s" onclick="A.show('manage')">${ic('chevl',18)} Boshqaruv</button><h1 class="h1" style="margin-top:12px">So'rovlar</h1><div class="sub">Ruxsat so'rovlari va rahbarga xabarlar</div>
+      ${r.leaves.map(l => `<div class="card"><div style="display:flex;align-items:center;gap:8px"><b class="sp">${esc(l.name)}</b><span class="pill ${S[l.status][1]}">${S[l.status][0]}</span></div>
+        <div class="xs mut" style="margin-top:2px">${l.kind==='message'?'Xabar':l.kind==='fix'?'Tuzatish · '+ddmm(l.date_from):"Ruxsat · "+ddmm(l.date_from)+(l.date_to!==l.date_from?' — '+ddmm(l.date_to):'')} · ${l.created_at?ddmm(l.created_at.slice(0,10)):''}</div>
+        <div style="font-size:14px;margin-top:6px">«${esc(l.reason)}»</div>${l.reply?`<div class="xs" style="color:var(--info);margin-top:4px">Javob: ${esc(l.reply)}</div>`:''}
+        <div style="display:flex;gap:8px;margin-top:10px">${l.status==='pending'&&l.kind==='fix'?`<button class="btn s" onclick="A.fixOpen(${l.id},${l.employee_id},'${l.date_from}')">Kunni ochish</button>`:''}${l.status==='pending'&&l.kind!=='fix'?(l.kind==='leave'?`<button class="btn acc s" onclick="A.decide(${l.id},'approved')">Tasdiqlash</button><button class="btn dg s" onclick="A.decide(${l.id},'rejected')">Rad etish</button>`:`<button class="btn s" onclick="A.decide(${l.id},'seen')">Ko'rildi</button>`):''}<button class="btn gh s" onclick="A.replyForm(${l.id},'${l.kind}')">Javob</button><span class="sp"></span><button class="btn gh s" aria-label="O'chirish" onclick="A.delReq(${l.id})">${ic('x',16)}</button></div></div>`).join('') || '<div class="card empty">So\'rovlar yo\'q</div>'}</div>`;
+  },
+  delReq(id){ confirmSheet("So'rov o'chirilsinmi?", "O'chirish", async () => { try { await api('/api/admin/leaves/'+id, {status:'delete'}); this.requests(); } catch (e) { toast(e.message); } }, true); },
+};
+
+boot();
+</script>
 </body>
 </html>
